@@ -11,7 +11,7 @@ Keeping this project running and continuing to develop it takes time, effort, an
 
 If you find Martyrologium Romanum useful and would like to support its continued development, I would be very grateful for your contribution through GitHub Sponsors.
 
-[♥ Support Martyrologium Romanum on GitHub Sponsors](https://github.com/sponsors/poonchavez)
+[♥ Support Martyrologium Romanum on GitHub Sponsors ♥](https://github.com/sponsors/poonchavez)
 
 Every contribution, no matter how small, is sincerely appreciated and makes a real difference.
 
