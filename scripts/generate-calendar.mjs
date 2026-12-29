@@ -36,6 +36,12 @@ for (const [month, monthSlug, days] of months) {
       "available: false",
       "---",
       "",
+      "### Latin",
+      "",
+      "### English",
+      "",
+      "### Chinese",
+      "",
     ].join("\n");
     await mkdir(dirname(filePath), { recursive: true });
     await writeFile(filePath, markdown);
