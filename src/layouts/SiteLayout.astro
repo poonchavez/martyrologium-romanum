@@ -27,6 +27,9 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
     />
     <meta name="theme-color" content="#f7f4ec" />
     <title>{title} · Martyrologium Romanum</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
     <style is:global>
       :root {
         color-scheme: light;
@@ -38,7 +41,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
         --green: #315940;
         --green-soft: #e9efe8;
         --gold: #b38745;
-        font-family: Garamond, "Times New Roman", serif;
+        font-family: "EB Garamond", Garamond, serif;
         background: var(--paper);
         color: var(--ink);
         font-synthesis: none;
@@ -46,7 +49,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       }
 
       * { box-sizing: border-box; }
-      button, input, select, textarea { font-family: Garamond, "Times New Roman", serif; }
+      button, input, select, textarea { font-family: "EB Garamond", Garamond, serif; }
       body { margin: 0; min-width: 320px; }
       a { color: inherit; }
       .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
@@ -75,7 +78,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
         border-radius: 50%;
         background: var(--green);
         color: white;
-        font-family: Garamond, "Times New Roman", serif;
+        font-family: "EB Garamond", Garamond, serif;
         font-size: 21px;
       }
       .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .08em; }
@@ -97,7 +100,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .search-hint, .search-empty { margin: 0; padding: 18px 14px; color: var(--muted); font-size: 13px; }
       .search-result { display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none; }
       .search-result:hover, .search-result:focus-visible { outline: 0; background: var(--green-soft); }
-      .search-result strong { display: block; color: var(--ink); font-family: Garamond, "Times New Roman", serif; font-size: 17px; font-weight: 500; }
+      .search-result strong { display: block; color: var(--ink); font-family: "EB Garamond", Garamond, serif; font-size: 17px; font-weight: 500; }
       .search-result span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; }
       .search-result em { color: var(--green); font-style: normal; }
       main { min-height: calc(100vh - 150px); }
@@ -110,7 +113,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
         letter-spacing: .18em;
         text-transform: uppercase;
       }
-      h1, h2, h3 { font-family: Garamond, "Times New Roman", serif; }
+      h1, h2, h3 { font-family: "EB Garamond", Garamond, serif; }
       h1 { margin: 0; font-size: clamp(38px, 6vw, 64px); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
       .hero-copy { max-width: 620px; margin: 18px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
       .content-page p { max-width: 700px; margin: 18px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
@@ -129,7 +132,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       }
       .today-card p { margin: 0; }
       .today-label { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-      .today-date { margin-top: 5px !important; font-family: Garamond, "Times New Roman", serif; font-size: 24px; }
+      .today-date { margin-top: 5px !important; font-family: "EB Garamond", Garamond, serif; font-size: 24px; }
       .button {
         display: inline-flex;
         align-items: center;
@@ -184,16 +187,18 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .language-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
       .language-card { min-height: 215px; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
       .language-label { display: flex; align-items: center; gap: 9px; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-      .language-label span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-family: Garamond, "Times New Roman", serif; font-size: 12px; letter-spacing: 0; }
+      .language-label span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-family: "EB Garamond", Garamond, serif; font-size: 12px; letter-spacing: 0; }
       .language-card p { margin: 16px 0 0; color: #45483f; font-size: 15px; line-height: 1.8; }
-      .language-card[lang="la"] p { font-family: Garamond, "Times New Roman", serif; font-size: 17px; }
-      .language-card[lang="zh-Hant"] p { font-family: Garamond, "Songti TC", serif; font-size: 16px; line-height: 1.9; }
+      .language-card[lang="la"] p { font-family: "EB Garamond", Garamond, serif; font-size: 17px; }
+      .language-card[lang="zh-Hant"] p { font-family: "Songti TC", "Noto Serif CJK TC", serif; font-size: 16px; line-height: 1.9; }
       .entry-content { width: 100%; overflow-x: auto; }
       .entry-content > h2 { margin: 0 0 14px; color: var(--green); font-size: 26px; font-weight: 500; }
       .entry-content table { width: 100%; min-width: 760px; table-layout: fixed; border-collapse: collapse; border: 1px solid var(--line); background: var(--card); }
       .entry-content th, .entry-content td { width: 33.333%; padding: 18px; border: 1px solid var(--line); vertical-align: top; text-align: left; font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
       .entry-content th { background: var(--green-soft); color: var(--green); font-size: 14px; }
       .entry-content td { color: #45483f; }
+      .entry-content tbody tr:last-child td { background: #f5f2ea; font-size: 14px; }
+      .entry-content th:nth-child(3), .entry-content td:nth-child(3) { font-family: "Songti TC", "Noto Serif CJK TC", serif; }
       .entry-unavailable { margin-top: 18px; color: var(--muted); font-size: 13px; }
       footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
       .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; }
