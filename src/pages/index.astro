@@ -77,12 +77,8 @@ const monthEntries = months.map((monthSlug) => ({
     "july", "august", "september", "october", "november", "december",
   ];
   const now = new Date();
-  const selectedTimezone = window.localStorage.getItem("martyrologium-timezone") || "local";
-  const today = selectedTimezone === "local"
-    ? new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
-    : new Date(now.getTime() + Number(selectedTimezone) * 60_000);
-  const monthIndex = selectedTimezone === "local" ? now.getMonth() : today.getUTCMonth();
-  const dayNumber = selectedTimezone === "local" ? now.getDate() : today.getUTCDate();
+  const monthIndex = now.getMonth();
+  const dayNumber = now.getDate();
   const month = monthNames[monthIndex];
   const day = String(dayNumber).padStart(2, "0");
   const dateLabel = document.querySelector("#today-date");
@@ -96,7 +92,7 @@ const monthEntries = months.map((monthSlug) => ({
       month: "long",
       day: "numeric",
       timeZone: "UTC",
-    }).format(new Date(Date.UTC(selectedTimezone === "local" ? now.getFullYear() : today.getUTCFullYear(), monthIndex, dayNumber)));
+    }).format(now);
   }
   const basePath = import.meta.env.BASE_URL.endsWith("/")
     ? import.meta.env.BASE_URL
