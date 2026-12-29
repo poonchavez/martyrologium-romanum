@@ -1,0 +1,69 @@
+---
+import { getCollection, render } from "astro:content";
+import SiteLayout from "../../layouts/SiteLayout.astro";
+
+export async function getStaticPaths() {
+  const entries = await getCollection("martyrologium");
+  return entries.map((entry) => ({
+    params: { month: entry.data.monthSlug, day: entry.data.day },
+    props: { entry },
+  }));
+}
+
+const entries = await getCollection("martyrologium");
+const monthOrder = [
+  "january", "february", "march", "april", "may", "june",
+  "july", "august", "september", "october", "november", "december",
+];
+entries.sort((a, b) =>
+  monthOrder.indexOf(a.data.monthSlug) - monthOrder.indexOf(b.data.monthSlug) ||
+  Number(a.data.day) - Number(b.data.day),
+);
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+const current = entries.findIndex(({ id }) => id === entry.id);
+const previous = entries[(current - 1 + entries.length) % entries.length];
+const next = entries[(current + 1) % entries.length];
+const { month, day, title, latin, english, chinese, available, monthSlug } = entry.data;
+const dayPath = (item: typeof entry) => `/${item.data.monthSlug}/${item.data.day}/`;
+---
+
+<SiteLayout title={title}>
+  <div class="shell month-page">
+    <a class="back-link" href="/#calendar">← &nbsp;All months</a>
+    <div class="day-heading">
+      <div>
+        <p class="eyebrow">{month} · {Number(day).toString().padStart(2, "0")}</p>
+        <h1>{title}</h1>
+      </div>
+      <nav class="day-controls" aria-label="Browse dates">
+        <a href={dayPath(previous)} aria-label={`Previous day: ${previous.data.title}`}>←</a>
+        <a href={dayPath(next)} aria-label={`Next day: ${next.data.title}`}>→</a>
+      </nav>
+    </div>
+
+    <div class="language-grid">
+      <article class="language-card" lang="la">
+        <div class="language-label"><span>La</span>Latine</div>
+        <p>{latin}</p>
+      </article>
+      <article class="language-card" lang="en">
+        <div class="language-label"><span>En</span>English</div>
+        <p>{english}</p>
+      </article>
+      <article class="language-card" lang="zh-Hant">
+        <div class="language-label"><span>中</span>繁體中文</div>
+        <p>{chinese}</p>
+      </article>
+    </div>
+
+    <aside class="editorial-note">
+      <span aria-hidden="true">✦</span>
+      <div>
+        <Content />
+        {!available && <span> Browse another date using the arrows, or return to the calendar.</span>}
+        {available && <span> This is a concise rendering, not a diplomatic transcription of a specified edition.</span>}
+      </div>
+    </aside>
+  </div>
+</SiteLayout>

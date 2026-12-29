@@ -1,0 +1,96 @@
+---
+import { getCollection } from "astro:content";
+import SiteLayout from "../layouts/SiteLayout.astro";
+
+const entries = await getCollection("martyrologium");
+const months = [
+  "january", "february", "march", "april", "may", "june",
+  "july", "august", "september", "october", "november", "december",
+];
+const monthNames = new Map(entries.map(({ data }) => [data.monthSlug, data.month]));
+const monthEntries = months.map((monthSlug) => ({
+  monthSlug,
+  name: monthNames.get(monthSlug)!,
+  days: entries
+    .filter(({ data }) => data.monthSlug === monthSlug)
+    .sort((a, b) => Number(a.data.day) - Number(b.data.day)),
+}));
+const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
+---
+
+<SiteLayout>
+  <div class="shell">
+    <section class="hero">
+      <p class="eyebrow">A calendar of remembrance</p>
+      <h1>The Roman<br />Martyrology</h1>
+      <p class="hero-copy">
+        A day-by-day calendar of the saints and witnesses remembered by the Church,
+        presented in Latin, English, and Chinese.
+      </p>
+    </section>
+
+    <section class="today-card" aria-label="Today's martyrology">
+      <div>
+        <p class="today-label">Today in the martyrology</p>
+        <p class="today-date" id="today-date">December 29</p>
+      </div>
+      <a class="button" id="today-link" href="/december/29/">Read today’s entry <span aria-hidden="true">&nbsp;→</span></a>
+    </section>
+
+    <section id="calendar" aria-labelledby="calendar-title">
+      <div class="section-heading">
+        <h2 id="calendar-title">Explore the calendar</h2>
+        <p>Select any date to read its entry.</p>
+      </div>
+      <div class="months">
+        {monthEntries.map(({ monthSlug, name, days }) => (
+          <article class="month-card">
+            <div class="month-title">
+              <h3>{name}</h3>
+              <span>{days.length} days</span>
+            </div>
+            <div class="date-grid" aria-label={`${name} dates`}>
+              {weekdays.map((weekday) => <span class="weekday" aria-hidden="true">{weekday}</span>)}
+              {Array.from({ length: new Date(2024, months.indexOf(monthSlug), 1).getDay() }).map(() => <span></span>)}
+              {days.map(({ data }) => (
+                <a
+                  class="date-link"
+                  href={`/${monthSlug}/${data.day}/`}
+                  data-month={monthSlug}
+                  data-day={data.day}
+                  aria-label={`${name} ${Number(data.day)}`}
+                >
+                  {Number(data.day)}
+                </a>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </section>
+  </div>
+</SiteLayout>
+
+<script>
+  const monthNames = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+  ];
+  const now = new Date();
+  const month = monthNames[now.getMonth()];
+  const day = String(now.getDate()).padStart(2, "0");
+  const dateLabel = document.querySelector("#today-date");
+  const todayLink = document.querySelector<HTMLAnchorElement>("#today-link");
+  const todayCell = document.querySelector<HTMLAnchorElement>(
+    `.date-link[data-month="${month}"][data-day="${day}"]`,
+  );
+
+  if (dateLabel) {
+    dateLabel.textContent = new Intl.DateTimeFormat(undefined, {
+      month: "long",
+      day: "numeric",
+    }).format(now);
+  }
+  if (todayLink) todayLink.href = `/${month}/${day}/`;
+  todayCell?.classList.add("is-today");
+</script>
