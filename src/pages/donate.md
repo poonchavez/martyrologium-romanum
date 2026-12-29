@@ -3,8 +3,16 @@ layout: ../layouts/ContentPageLayout.astro
 title: Donate
 ---
 
-# Help this calendar grow
+# Support Martyrologium Romanum
 
-This site is an independent project. Donation processing has not been set up yet. You can still support its growth by helping review transcriptions and translations or by sharing citations to reliable editions.
+Martyrologium Romanum is an independent project dedicated to preserving, documenting, and making accessible the rich heritage of the Roman Martryology.
 
-[Get in touch](/martyrologium-romanum/contact/)
+Maintaining and developing this resource requires time, effort, and ongoing hosting and server costs. Your generosity will help support the continued development of the project, the expansion of its digital catalogue, and its long-term availability as a freely accessible resource.
+
+If you find Martyrologium Romanum useful and would like to support its mission, you are warmly invited to make a donation through GitHub Sponsors.
+
+[♥ Support Martyrologium Romanum on GitHub Sponsors](https://github.com/sponsors/poonchavez)
+
+Every contribution, however modest, is sincerely appreciated and makes a difference.
+
+Thank you for your generosity and support. May God bless you!
