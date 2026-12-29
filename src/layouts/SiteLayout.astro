@@ -136,8 +136,8 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .about-page { max-width: 820px; }
       .about-page > h1, .about-page > h2 { max-width: 700px; margin-right: auto; margin-left: auto; text-align: left; }
       .about-page > p { margin-right: auto; margin-left: auto; }
-      .content-page > p:last-child a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 7px; background: var(--red); color: white; font-size: 13px; font-weight: 600; text-decoration: none; }
-      .content-page > p:last-child a:hover { background: #681923; }
+      .content-page a { color: var(--red); text-decoration: underline; text-underline-offset: 3px; }
+      .content-page a:hover { color: #681923; }
       .content-page :not(pre) > code { padding: .12em .42em; border: 1px solid #e7cfd2; border-radius: 5px; background: var(--red-soft); color: var(--red); font-family: "EB Garamond", Garamond, serif; font-size: .94em; overflow-wrap: anywhere; word-break: break-word; }
       .content-page pre { position: relative; max-width: 700px; margin: 22px 0; padding: 48px 20px 20px; overflow: auto; border: 1px solid #5a3940; border-radius: 10px; background: #392127; color: #f7f4ec; }
       .content-page pre::before { position: absolute; top: 0; right: 0; left: 0; padding: 9px 16px; border-bottom: 1px solid #654149; color: #ddc7c9; content: "TERMINAL"; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; letter-spacing: .12em; }
