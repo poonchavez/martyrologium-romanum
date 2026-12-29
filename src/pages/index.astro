@@ -18,7 +18,6 @@ const monthEntries = months.map((monthSlug) => ({
     .filter(({ data }) => data.monthSlug === monthSlug)
     .sort((a, b) => Number(a.data.day) - Number(b.data.day)),
 }));
-const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
 ---
 
 <SiteLayout>
@@ -53,8 +52,6 @@ const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
               <span>{days.length} days</span>
             </div>
             <div class="date-grid" aria-label={`${name} dates`}>
-              {weekdays.map((weekday) => <span class="weekday" aria-hidden="true">{weekday}</span>)}
-              {Array.from({ length: new Date(2024, months.indexOf(monthSlug), 1).getDay() }).map(() => <span></span>)}
               {days.map(({ data }) => (
                 <a
                   class="date-link"
