@@ -16,7 +16,9 @@ The calendar text is based on the 2004 *Editio typica altera*. The Latin text is
 ## A brief history
 
 - **Early calendars:** The martyrologies developed from local calendars that recorded the anniversaries of martyrs and other saints. Early compilations included the Syriac Martyrology and the *Martyrologium Hieronymianum*, followed by works associated with Bede, Usuard, and Ado. ([Vatican, *Directory on Popular Piety and the Liturgy*, 2001](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html))
+
 - **The Roman Martyrology:** Pope Gregory XIII promulgated its first official typical edition in 1584, drawing on earlier martyrological sources. ([Vatican, *Directory on Popular Piety and the Liturgy*, 2001](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html))
+
 - **Modern revision:** Following the Second Vatican Council, the Martyrology was revised and a new typical edition was published in 2001. A revised *editio typica altera* followed in 2004. ([Dicastery for Divine Worship, *Martyrologium Romanum*, 2004](https://www.cultodivino.va/en/formazione/pubblicazioni/libri-liturgici/aliae/martyrologium-romanum.html))
 
 ## Local development
@@ -106,7 +108,7 @@ The GitHub repository contains the site's source, content, and assets. It is not
 
 Cloudflare Pages builds from the domain root, so routes and assets are served from `/`. Connect this repository and the `main` branch to Cloudflare Pages, set the build command to `npm run build:cloudflare`, and set the output directory to `dist`.
 
-The GitHub Actions workflow runs when changes are pushed to `main` or when manually dispatched. It syncs the documentation, builds the Cloudflare version, then builds and publishes the GitHub Pages version. The GitHub Pages build uses `/martyrologium-romanum/` as its base path because it is hosted under the repository name. The deployment appears in the repository's GitHub Pages environment.
+The GitHub Actions workflow runs when changes are pushed to `main` or when manually dispatched. It syncs the documentation, builds both hosting versions, and publishes the GitHub Pages version. Cloudflare Pages remains connected to the repository and publishes its root-path build from pushes to `main`. The repository's Deployments section lists the `cloudflare-pages` and `github-pages` environments, each linking to its live site. The GitHub Pages build uses `/martyrologium-romanum/` as its base path because it is hosted under the repository name.
 
 Cloudflare Pages remains connected to the repository and deploys its root-path build from pushes to `main`. For local production builds, use `npm run build:cloudflare` for Cloudflare Pages or `npm run build:github-pages` for GitHub Pages.
 

@@ -101,7 +101,7 @@ The GitHub repository contains the site's source, content, and assets. It is not
 
 Cloudflare Pages builds from the domain root, so routes and assets are served from `/`. Connect this repository and the `main` branch to Cloudflare Pages, set the build command to `npm run build:cloudflare`, and set the output directory to `dist`.
 
-The GitHub Actions workflow runs when changes are pushed to `main` or when manually dispatched. It syncs the documentation, builds the Cloudflare version, then builds and publishes the GitHub Pages version. The GitHub Pages build uses `/martyrologium-romanum/` as its base path because it is hosted under the repository name. The deployment appears in the repository's GitHub Pages environment.
+The GitHub Actions workflow runs when changes are pushed to `main` or when manually dispatched. It syncs the documentation, builds both hosting versions, and publishes the GitHub Pages version. Cloudflare Pages remains connected to the repository and publishes its root-path build from pushes to `main`. The repository's Deployments section lists the `cloudflare-pages` and `github-pages` environments, each linking to its live site. The GitHub Pages build uses `/martyrologium-romanum/` as its base path because it is hosted under the repository name.
 
 Cloudflare Pages remains connected to the repository and deploys its root-path build from pushes to `main`. For local production builds, use `npm run build:cloudflare` for Cloudflare Pages or `npm run build:github-pages` for GitHub Pages.
 

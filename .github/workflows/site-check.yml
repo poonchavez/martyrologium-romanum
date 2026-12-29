@@ -65,3 +65,14 @@ jobs:
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
+
+  cloudflare-deployment:
+    name: Track Cloudflare Pages deployment
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: cloudflare-pages
+      url: https://martyrologium-romanum.pages.dev/
+    steps:
+      - name: Note connected Cloudflare deployment
+        run: echo "Cloudflare Pages deploys from the connected main branch."

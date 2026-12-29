@@ -17,7 +17,9 @@ language: zh-Hant
 ## 簡史
 
 - **早期年曆：** 殉道錄源自各地教會記錄殉道者及其他聖人紀念日的地方年曆。早期彙編包括敘利亞殉道錄及《耶柔米殉道錄》（*Martyrologium Hieronymianum*），其後亦有與比德、烏蘇阿德及阿多相關的殉道錄。([梵蒂岡，《民間敬禮與禮儀指南》，2001 年](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html))
+
 - **羅馬殉道聖人錄：** 教宗額我略十三世於 1584 年頒布首部正式典型版本，編纂時參考了較早期的殉道錄資料。([梵蒂岡，《民間敬禮與禮儀指南》，2001 年](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html))
+
 - **現代修訂：** 梵蒂岡第二次大公會議後，殉道錄經重新修訂，並於 2001 年出版新的典型版本；2004 年再出版修訂版《*editio typica altera*》。([聖禮部，《Martyrologium Romanum》，2004 年](https://www.cultodivino.va/en/formazione/pubblicazioni/libri-liturgici/aliae/martyrologium-romanum.html))
 
 ## 本機開發
