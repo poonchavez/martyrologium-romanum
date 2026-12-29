@@ -17,6 +17,8 @@ Pope Gregory XIII promulgated the *Martyrologium Romanum* for liturgical use on 
 
 [Read the Vatican’s account of the Martyrology’s history](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html) in the *Directory on Popular Piety and the Liturgy*, §§ 227–228.
 
+<br><br>
+
 # About the developer
 
 Chavez Cyrillus Mariae Poon is a Hong Kong-born, UK-based young Traditionalist Roman Catholic Lay Acolyte and Liturgical Master of Ceremonies. He brings more than a decade of experience in liturgical and ceremonial service, together with a deep appreciation and understanding of the traditions of the sacred liturgy.
