@@ -16,9 +16,9 @@ The calendar text is based on the 2004 *Editio typica altera*. The Latin text is
 ## A brief history
 
 - **Early calendars:** The martyrologies developed from local calendars that recorded the anniversaries of martyrs and other saints. Early compilations included the Syriac Martyrology and the *Martyrologium Hieronymianum*, followed by works associated with Bede, Usuard, and Ado. ([Vatican, *Directory on Popular Piety and the Liturgy*, 2001](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html))
-
+  
 - **The Roman Martyrology:** Pope Gregory XIII promulgated its first official typical edition in 1584, drawing on earlier martyrological sources. ([Vatican, *Directory on Popular Piety and the Liturgy*, 2001](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html))
-
+  
 - **Modern revision:** Following the Second Vatican Council, the Martyrology was revised and a new typical edition was published in 2001. A revised *editio typica altera* followed in 2004. ([Dicastery for Divine Worship, *Martyrologium Romanum*, 2004](https://www.cultodivino.va/en/formazione/pubblicazioni/libri-liturgici/aliae/martyrologium-romanum.html))
 
 ## Local development
