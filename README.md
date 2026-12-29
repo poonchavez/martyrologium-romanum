@@ -108,3 +108,7 @@ Cloudflare Pages remains connected to the repository and deploys its root-path b
 ## Updating the documentation page
 
 This README is the source for the English Documentation page. The GitHub Actions workflow in `.github/workflows/site-check.yml` syncs it to `src/pages/documentation/index.md` and builds both hosting versions. Edit this README when changing English documentation; the generated English Markdown file is refreshed by the build and should not be edited directly. The Traditional Chinese translation is maintained manually in `src/pages/documentation/zh.md`; update the corresponding Chinese sections when the English documentation changes.
+
+## Contributors
+
+Automated documentation updates are committed by [**github-actions\[bot\]**](https://github.com/poonchavez/martyrologium-romanum/commits?author=github-actions%5Bbot%5D).
