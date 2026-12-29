@@ -11,7 +11,7 @@ const basePath = import.meta.env.BASE_URL.endsWith("/")
 ---
 
 <SiteLayout title={frontmatter.title}>
-  <div class:list={["shell", "month-page", "content-page", { "about-page": isAboutPage }]}>
+  <div class:list={["shell", "month-page", "content-page", { "about-page": isAboutPage, "chinese-documentation": isChineseDocumentation }]}>
     {isDocumentationPage ? (
       <div class="documentation-layout">
         <aside class="documentation-toc" aria-label="Documentation table of contents">
