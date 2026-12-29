@@ -47,7 +47,7 @@ chinese: "${text.chinese}"
 available: ${isToday}
 ---
 
-${isToday ? "A concise commemorative rendering for the date. Wording and commemorations can vary by edition." : "This calendar date is ready for its entries from a chosen edition of the Roman Martyrology."}
+${isToday ? "" : "This calendar date is ready for its entries from a chosen edition of the Roman Martyrology."}
 `;
     const directory = join(root.pathname, monthSlug, dayNumber);
     await mkdir(directory, { recursive: true });

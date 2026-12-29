@@ -5,14 +5,12 @@ const { title = "The Roman Martyrology" } = Astro.props;
 const basePath = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
-const searchEntries = (await getCollection("martyrologium")).map(({ data }) => ({
+const searchEntries = (await getCollection("martyrologium")).map(({ data, body }) => ({
   title: data.title,
   month: data.month,
   day: data.day,
   monthSlug: data.monthSlug,
-  latin: data.latin,
-  english: data.english,
-  chinese: data.chinese,
+  body,
   available: data.available,
 }));
 const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
@@ -190,8 +188,12 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .language-card p { margin: 16px 0 0; color: #45483f; font-size: 15px; line-height: 1.8; }
       .language-card[lang="la"] p { font-family: Garamond, "Times New Roman", serif; font-size: 17px; }
       .language-card[lang="zh-Hant"] p { font-family: Garamond, "Songti TC", serif; font-size: 16px; line-height: 1.9; }
-      .editorial-note { display: flex; gap: 12px; margin-top: 18px; padding: 16px 18px; border-radius: 8px; background: #f0ede5; color: var(--muted); font-size: 12px; line-height: 1.6; }
-      .editorial-note strong { color: var(--ink); }
+      .entry-content { max-width: 820px; }
+      .entry-content > h2 { margin: 28px 0 14px; color: var(--green); font-size: 26px; font-weight: 500; }
+      .entry-content > h2:first-child { margin-top: 0; }
+      .entry-content > h3 { margin: 18px 0 5px; color: var(--muted); font-family: Garamond, "Times New Roman", serif; font-size: 14px; letter-spacing: .06em; text-transform: uppercase; }
+      .entry-content > p { margin: 0 0 10px; color: #45483f; font-size: 16px; line-height: 1.8; }
+      .entry-unavailable { margin-top: 18px; color: var(--muted); font-size: 13px; }
       footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
       .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; }
       @media (max-width: 760px) {
@@ -298,8 +300,8 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
           results.append(hint);
           return;
         }
-        const matches = searchEntries.filter((entry: { title: string; latin: string; english: string; chinese: string }) =>
-          `${entry.title} ${entry.latin} ${entry.english} ${entry.chinese}`.toLocaleLowerCase().includes(query),
+        const matches = searchEntries.filter((entry: { title: string; body: string }) =>
+          `${entry.title} ${entry.body}`.toLocaleLowerCase().includes(query),
         ).slice(0, 12);
         if (!matches.length) {
           const empty = document.createElement("p");
@@ -318,7 +320,9 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
           const heading = document.createElement("strong");
           heading.textContent = entry.title;
           const summary = document.createElement("span");
-          summary.textContent = entry.available ? entry.english : "Entry not yet transcribed";
+          summary.textContent = entry.available
+            ? entry.body.replace(/[#*_>]/g, " ").replace(/\s+/g, " ").trim()
+            : "Entry not yet transcribed";
           link.append(heading, summary);
           results.append(link);
         }

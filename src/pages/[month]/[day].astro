@@ -24,7 +24,7 @@ const { Content } = await render(entry);
 const current = entries.findIndex(({ id }) => id === entry.id);
 const previous = entries[(current - 1 + entries.length) % entries.length];
 const next = entries[(current + 1) % entries.length];
-const { month, day, title, latin, english, chinese, available, monthSlug } = entry.data;
+const { month, day, title, available } = entry.data;
 const basePath = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -45,28 +45,9 @@ const dayPath = (item: typeof entry) => `${basePath}${item.data.monthSlug}/${ite
       </nav>
     </div>
 
-    <div class="language-grid">
-      <article class="language-card" lang="la">
-        <div class="language-label"><span>La</span>Latine</div>
-        <p>{latin}</p>
-      </article>
-      <article class="language-card" lang="en">
-        <div class="language-label"><span>En</span>English</div>
-        <p>{english}</p>
-      </article>
-      <article class="language-card" lang="zh-Hant">
-        <div class="language-label"><span>中</span>繁體中文</div>
-        <p>{chinese}</p>
-      </article>
-    </div>
-
-    <aside class="editorial-note">
-      <span aria-hidden="true">✦</span>
-      <div>
-        <Content />
-        {!available && <span> Browse another date using the arrows, or return to the calendar.</span>}
-        {available && <span> This is a concise rendering, not a diplomatic transcription of a specified edition.</span>}
-      </div>
-    </aside>
+    <article class="entry-content">
+      <Content />
+    </article>
+    {!available && <p class="entry-unavailable">Browse another date using the arrows, or return to the calendar.</p>}
   </div>
 </SiteLayout>

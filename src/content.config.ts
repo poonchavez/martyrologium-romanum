@@ -8,9 +8,6 @@ const martyrologium = defineCollection({
     monthSlug: z.string(),
     day: z.string(),
     title: z.string(),
-    latin: z.string(),
-    english: z.string(),
-    chinese: z.string(),
     available: z.boolean(),
   }),
 });
