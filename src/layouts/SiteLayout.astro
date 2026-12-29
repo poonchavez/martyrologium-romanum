@@ -140,9 +140,9 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .content-page > p:last-child a:hover { background: #681923; }
       .content-page :not(pre) > code { padding: .12em .42em; border: 1px solid #e7cfd2; border-radius: 5px; background: var(--red-soft); color: var(--red); font-family: "EB Garamond", Garamond, serif; font-size: .94em; overflow-wrap: anywhere; word-break: break-word; }
       .content-page pre { position: relative; max-width: 700px; margin: 22px 0; padding: 48px 20px 20px; overflow: auto; border: 1px solid #5a3940; border-radius: 10px; background: #392127; color: #f7f4ec; }
-      .content-page pre::before { position: absolute; top: 0; right: 0; left: 0; padding: 9px 16px; border-bottom: 1px solid #654149; color: #ddc7c9; content: "TERMINAL"; font-family: "EB Garamond", Garamond, serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; }
-      .content-page pre code { display: block; color: inherit; font-family: "EB Garamond", Garamond, serif; font-size: 16px; line-height: 1.8; white-space: pre; }
-      .copy-code { position: absolute; top: 6px; right: 8px; z-index: 1; min-width: 62px; padding: 4px 9px; border: 1px solid #74444d; border-radius: 5px; background: #532a32; color: #fffefa; font: inherit; font-size: 12px; cursor: pointer; }
+      .content-page pre::before { position: absolute; top: 0; right: 0; left: 0; padding: 9px 16px; border-bottom: 1px solid #654149; color: #ddc7c9; content: "TERMINAL"; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; font-weight: 600; letter-spacing: .12em; }
+      .content-page pre code { display: block; color: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 14px; line-height: 1.8; white-space: pre; }
+      .copy-code { position: absolute; top: 6px; right: 8px; z-index: 1; min-width: 62px; padding: 4px 9px; border: 1px solid #74444d; border-radius: 5px; background: #532a32; color: #fffefa; font: inherit; font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; cursor: pointer; }
       .copy-code:hover { background: #68333e; }
       .today-card {
         display: flex;
@@ -327,10 +327,6 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
     <footer>
       <div class="shell footer-inner">
         <span>Martyrologium Romanum</span>
-        <div class="footer-sites" aria-label="Website and source repository">
-          <a href="https://martyrologium-romanum.pages.dev/">Live site · Cloudflare Pages</a>
-          <a href="https://github.com/poonchavez/martyrologium-romanum/">GitHub source repository</a>
-        </div>
         <span>© MMXXVI. All rights reserved.</span>
       </div>
     </footer>
