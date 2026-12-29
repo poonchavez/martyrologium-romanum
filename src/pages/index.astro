@@ -3,7 +3,9 @@ import { getCollection } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
 const entries = await getCollection("martyrologium");
-const basePath = import.meta.env.BASE_URL;
+const basePath = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 const months = [
   "january", "february", "march", "april", "may", "june",
   "july", "august", "september", "october", "november", "december",
@@ -92,6 +94,9 @@ const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
       day: "numeric",
     }).format(now);
   }
-  if (todayLink) todayLink.href = `${import.meta.env.BASE_URL}${month}/${day}/`;
+  const basePath = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`;
+  if (todayLink) todayLink.href = `${basePath}${month}/${day}/`;
   todayCell?.classList.add("is-today");
 </script>

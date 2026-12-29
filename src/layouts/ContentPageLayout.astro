@@ -1,0 +1,11 @@
+---
+import SiteLayout from "./SiteLayout.astro";
+
+const { frontmatter } = Astro.props;
+---
+
+<SiteLayout title={frontmatter.title}>
+  <div class="shell month-page content-page">
+    <slot />
+  </div>
+</SiteLayout>
