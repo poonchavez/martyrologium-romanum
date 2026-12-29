@@ -9,8 +9,6 @@ The *Martyrologium Romanum*, or Roman Martyrology, is the Church’s calendar of
 
 This project presents the daily entries in Latin, English, and Chinese. Browse a date to read its commemoration and move through the year using the calendar or the previous and next day controls. Dates still awaiting transcription are marked accordingly; entries may vary in wording between editions.
 
-## A brief history
-
 The earliest martyrologies grew from local church calendars that recorded the anniversaries of martyrs and other saints. Over time, these local records were collected and expanded, creating calendars that remembered holy people across many regions and generations.
 
 Pope Gregory XIII promulgated the *Martyrologium Romanum* for liturgical use on 14 January 1584. The first post-Conciliar revision was promulgated by Pope John Paul II on 29 June 2001. It followed the Roman tradition while incorporating further historical martyrdoms and the names of saints and blesseds.
