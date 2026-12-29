@@ -3,15 +3,45 @@ import SiteLayout from "./SiteLayout.astro";
 
 const { frontmatter } = Astro.props;
 const isAboutPage = frontmatter.title === "About";
+const isDocumentationPage = frontmatter.title === "Documentation";
 ---
 
 <SiteLayout title={frontmatter.title}>
   <div class:list={["shell", "month-page", "content-page", { "about-page": isAboutPage }]}>
-    <slot />
+    {isDocumentationPage ? (
+      <div class="documentation-layout">
+        <div class="documentation-body"><slot /></div>
+        <aside class="documentation-toc" aria-label="Documentation table of contents">
+          <nav aria-labelledby="documentation-toc-title">
+            <h2 id="documentation-toc-title">On this page</h2>
+            <ol id="documentation-toc-list"></ol>
+          </nav>
+        </aside>
+      </div>
+    ) : <slot />}
   </div>
 </SiteLayout>
 
 <script>
+  const tocList = document.querySelector<HTMLOListElement>("#documentation-toc-list");
+  const tocPanel = document.querySelector<HTMLElement>(".documentation-toc");
+  if (tocList && tocPanel) {
+    const headings = document.querySelectorAll<HTMLHeadingElement>(
+      ".documentation-body h2, .documentation-body h3",
+    );
+    headings.forEach((heading, index) => {
+      if (!heading.id) heading.id = "documentation-section-" + (index + 1);
+      const item = document.createElement("li");
+      const link = document.createElement("a");
+      link.className = heading.tagName === "H3" ? "toc-link toc-link-nested" : "toc-link";
+      link.href = "#" + heading.id;
+      link.textContent = heading.textContent || "";
+      item.append(link);
+      tocList.append(item);
+    });
+    if (!headings.length) tocPanel.hidden = true;
+  }
+
   document.querySelectorAll<HTMLPreElement>(".content-page pre").forEach((block) => {
     const code = block.querySelector("code");
     if (!code) return;

@@ -66,10 +66,10 @@ The `scripts/generate-calendar.mjs` script creates missing date files with the s
 
 ## Site pages and deployment
 
-Page components live in `src/pages/`, and shared layout and styling live in `src/layouts/`.
+Page components live in `src/pages/`, and shared layout and styling live in `src/layouts/`. The GitHub repository stores the site's source code, Markdown content, and assets; it is not a second published website.
 
-The site is available at both [GitHub Pages](https://poonchavez.github.io/martyrologium-romanum/) and [Cloudflare Pages](https://martyrologium-romanum.pages.dev/). The GitHub Pages build uses the `/martyrologium-romanum/` base path; the Cloudflare Pages build uses the domain root so its routes and assets resolve correctly.
+The only live website is [Martyrologium Romanum on Cloudflare Pages](https://martyrologium-romanum.pages.dev/). The Astro configuration uses the domain root, so routes and assets are served from `/`.
 
-Use `npm run build` for the GitHub Pages base path, or `npm run build:cloudflare` for the Cloudflare Pages root path. In Cloudflare Pages project settings, use `npm run build:cloudflare` as the build command and `dist` as the output directory.
+In Cloudflare Pages, connect this repository and the `main` branch, use `npm run build:cloudflare` as the build command, and set `dist` as the output directory. You can run that same command locally to verify the production build.
 
-The GitHub Actions workflow in `.github/workflows/astro.yml` builds and deploys to GitHub Pages when changes reach `main`. It also regenerates `src/pages/documentation.md` from this README and commits that generated page as `github-actions[bot]` when the content changes. Edit this README to update the Documentation page; the generated Markdown file should not be edited directly.
+The GitHub Actions workflow in `.github/workflows/site-check.yml` syncs `src/pages/documentation.md` from this README as `github-actions[bot]` and checks the Cloudflare build. Edit this README to update the Documentation page; do not edit the generated Markdown file directly.
