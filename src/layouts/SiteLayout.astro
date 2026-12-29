@@ -27,6 +27,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
     />
     <meta name="theme-color" content="#f7f4ec" />
     <title>{title} · Martyrologium Romanum</title>
+    <link id="site-favicon" rel="icon" type="image/svg+xml" href={basePath + "favicon.svg"} />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=EB+Garamond:wght@400;500;600;700&display=swap" rel="stylesheet" />
@@ -82,7 +83,10 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
         font-size: 21px;
       }
       .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .08em; }
-      .site-nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); }
+      .site-nav { display: flex; align-items: center; }
+      .nav-panel { display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); }
+      .menu-toggle { display: none; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--green); cursor: pointer; }
+      .menu-toggle svg { width: 21px; height: 21px; }
       .nav-link { color: #555b50; text-decoration: none; font-size: 13px; font-weight: 600; transition: color .15s; }
       .nav-link:hover, .nav-link[aria-current="page"] { color: var(--green); }
       .search-trigger { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--green); cursor: pointer; }
@@ -197,19 +201,39 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .entry-content th, .entry-content td { width: 33.333%; padding: 18px; border: 1px solid var(--line); vertical-align: top; text-align: left; font-size: 15px; line-height: 1.8; overflow-wrap: anywhere; }
       .entry-content th { background: var(--green-soft); color: var(--green); font-size: 14px; }
       .entry-content td { color: #45483f; }
-      .entry-content tbody tr:last-child td { background: #f5f2ea; font-size: 14px; }
+      .entry-content td p { margin: 0 0 12px; }
+      .entry-content td p:last-child { margin-bottom: 0; }
+      .entry-content .commemoration-heading th { background: #f5f2ea; color: var(--ink); font-family: "EB Garamond", Garamond, serif; font-size: 17px; }
+      .entry-content tbody tr:nth-last-child(-n + 2) td { background: var(--card); font-size: 14px; }
       .entry-content th:nth-child(3), .entry-content td:nth-child(3) { font-family: "Songti TC", "Noto Serif CJK TC", serif; }
+      .language-tabs { display: none; }
       .entry-unavailable { margin-top: 18px; color: var(--muted); font-size: 13px; }
       footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
       .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; }
       @media (max-width: 760px) {
-        .masthead-inner { flex-wrap: wrap; padding: 12px 0; }
-        .site-nav { justify-content: space-between; width: 100%; gap: 8px; }
-        .nav-link { font-size: 12px; }
+        .masthead-inner { flex-wrap: nowrap; padding: 10px 0; }
+        .brand { gap: 9px; font-size: 14px; }
+        .brand-mark { width: 34px; height: 34px; }
+        .site-nav { position: relative; margin-left: auto; }
+        .menu-toggle { display: grid; }
+        .nav-panel { position: absolute; top: calc(100% + 10px); right: 0; z-index: 10; display: none; width: min(250px, calc(100vw - 28px)); align-items: stretch; flex-direction: column; gap: 0; padding: 8px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); box-shadow: 0 14px 36px rgb(20 28 20 / 16%); }
+        .nav-panel.is-open { display: flex; }
+        .nav-link { padding: 10px 12px; border-radius: 6px; font-size: 15px; }
+        .nav-link:hover { background: var(--green-soft); }
+        .nav-panel .search-trigger { align-self: flex-start; margin: 6px 0 2px 6px; }
         .months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .language-grid { grid-template-columns: 1fr; }
         .language-card { min-height: 0; }
         .hero { padding-top: 48px; }
+        .language-tabs { display: flex; gap: 8px; margin: 0 0 12px; }
+        .language-tabs button { flex: 1; min-height: 42px; padding: 7px 10px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--green); font: inherit; font-size: 15px; cursor: pointer; }
+        .language-tabs button[aria-pressed="true"] { border-color: var(--green); background: var(--green); color: white; }
+        .entry-content table { min-width: 0; }
+        .entry-content th, .entry-content td { display: none; width: auto; padding: 16px; font-size: 16px; }
+        .entry-content table[data-active-language="1"] th:nth-child(1), .entry-content table[data-active-language="1"] td:nth-child(1),
+        .entry-content table[data-active-language="2"] th:nth-child(2), .entry-content table[data-active-language="2"] td:nth-child(2),
+        .entry-content table[data-active-language="3"] th:nth-child(3), .entry-content table[data-active-language="3"] td:nth-child(3) { display: table-cell; }
+        .entry-content .commemoration-heading th { display: table-cell; }
       }
       @media (max-width: 500px) {
         .shell { width: min(100% - 28px, 1120px); }
@@ -229,9 +253,13 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       <div class="shell masthead-inner">
         <a class="brand" href={basePath}>
           <span class="brand-mark" aria-hidden="true">✦</span>
-          <span>Martyrologium Romanum<small>THE ROMAN MARTYROLOGY</small></span>
+          <span>MARTYROLOGIUM ROMANUM<small>THE ROMAN MARTYROLOGY</small></span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
+          <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation-menu">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16"></path></svg>
+          </button>
+          <div class="nav-panel" id="main-navigation-menu">
           <a class="nav-link" href={basePath} aria-current={Astro.url.pathname === basePath ? "page" : undefined}>Home</a>
           <a class="nav-link" href={`${basePath}about/`} aria-current={Astro.url.pathname.startsWith(`${basePath}about/`) ? "page" : undefined}>About</a>
           <a class="nav-link" href={`${basePath}donate/`} aria-current={Astro.url.pathname.startsWith(`${basePath}donate/`) ? "page" : undefined}>Donate</a>
@@ -239,6 +267,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
           <button class="search-trigger" type="button" aria-label="Search this website" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
           </button>
+          </div>
         </nav>
       </div>
     </header>
@@ -264,15 +293,49 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       </div>
     </footer>
     <script>
+      const favicon = document.querySelector<HTMLLinkElement>("#site-favicon");
+      if (favicon) {
+        const dayNumber = String(new Date().getDate());
+        const fontSize = dayNumber.length > 1 ? "9" : "11";
+        const iconSvg =
+          '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">' +
+          '<circle cx="32" cy="32" r="30" fill="#315940"/>' +
+          '<path d="m29 8 6 18 18 6-18 6-6 18-6-18-18-6 18-6 6-18Z" fill="#fffefa"/>' +
+          '<circle cx="49" cy="49" r="12" fill="#b38745"/>' +
+          '<text x="49" y="52" text-anchor="middle" font-family="Georgia,serif" font-size="' + fontSize + '" font-weight="700" fill="#fffefa">' + dayNumber + '</text>' +
+          '</svg>';
+        favicon.href = "data:image/svg+xml," + encodeURIComponent(iconSvg);
+      }
       const trigger = document.querySelector<HTMLButtonElement>(".search-trigger");
+      const menuToggle = document.querySelector<HTMLButtonElement>(".menu-toggle");
+      const navPanel = document.querySelector<HTMLDivElement>("#main-navigation-menu");
       const overlay = document.querySelector<HTMLDivElement>("#site-search");
       const input = document.querySelector<HTMLInputElement>(".search-input");
       const closeButton = document.querySelector<HTMLButtonElement>(".search-close");
       const results = document.querySelector<HTMLDivElement>(".search-results");
       const dataElement = document.querySelector<HTMLScriptElement>("#search-data");
       const searchEntries = dataElement ? JSON.parse(dataElement.textContent || "[]") : [];
+      const closeMenu = () => {
+        if (!menuToggle || !navPanel) return;
+        navPanel.classList.remove("is-open");
+        menuToggle.setAttribute("aria-expanded", "false");
+        menuToggle.setAttribute("aria-label", "Open navigation menu");
+      };
+      menuToggle?.addEventListener("click", () => {
+        if (!navPanel) return;
+        const isOpen = navPanel.classList.toggle("is-open");
+        menuToggle.setAttribute("aria-expanded", String(isOpen));
+        menuToggle.setAttribute("aria-label", isOpen ? "Close navigation menu" : "Open navigation menu");
+      });
+      navPanel?.querySelectorAll<HTMLAnchorElement>(".nav-link").forEach((link) => {
+        link.addEventListener("click", closeMenu);
+      });
+      document.addEventListener("click", (event) => {
+        if (event.target instanceof Element && navPanel?.classList.contains("is-open") && !event.target.closest(".site-nav")) closeMenu();
+      });
       const openSearch = () => {
         if (!overlay || !trigger || !input) return;
+        closeMenu();
         overlay.hidden = false;
         trigger.setAttribute("aria-expanded", "true");
         input.focus();
@@ -289,12 +352,26 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
         if (event.target === overlay) closeSearch();
       });
       document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeMenu();
         if (event.key === "Escape" && overlay && !overlay.hidden) closeSearch();
         if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
           event.preventDefault();
           overlay?.hidden ? openSearch() : closeSearch();
         }
       });
+      const languageTabs = document.querySelectorAll<HTMLButtonElement>(".language-tabs button[data-language-column]");
+      const languageTable = document.querySelector<HTMLTableElement>(".entry-content table");
+      if (languageTable && languageTabs.length) {
+        languageTable.dataset.activeLanguage = "1";
+        languageTabs.forEach((button) => {
+          button.addEventListener("click", () => {
+            const column = button.dataset.languageColumn;
+            if (!column) return;
+            languageTable.dataset.activeLanguage = column;
+            languageTabs.forEach((tab) => tab.setAttribute("aria-pressed", String(tab === button)));
+          });
+        });
+      }
       input?.addEventListener("input", () => {
         if (!results || !input) return;
         const query = input.value.trim().toLocaleLowerCase();

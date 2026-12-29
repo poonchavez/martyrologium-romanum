@@ -9,6 +9,8 @@ The Roman Martyrology (Martyrologium Romanum) is presented here as a day-by-day 
 
 The site identifies dates whose text has not yet been transcribed. Available entries are concise renderings and may vary from the wording of a particular edition.
 
+<br>
+
 # About the developer
 
 Chavez Cyrillus Mariae Poon is a Hong Kong-born, UK-based young Traditionalist Roman Catholic Lay Acolyte and Liturgical Master of Ceremonies. He brings more than a decade of experience in liturgical and ceremonial service, together with a deep appreciation and understanding of the traditions of the sacred liturgy.

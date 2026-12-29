@@ -1,5 +1,5 @@
-import { mkdir, writeFile } from "node:fs/promises";
-import { join } from "node:path";
+import { access, mkdir, writeFile } from "node:fs/promises";
+import { dirname, join } from "node:path";
 
 const months = [
   ["January", "january", 31],
@@ -17,40 +17,27 @@ const months = [
 ];
 
 const root = new URL("../src/content/martyrologium/", import.meta.url);
-const unavailable = {
-  latin: "Huius diei martyrologii textus nondum in hanc editionem digitalem translatus est.",
-  english: "The entries for this day have not yet been transcribed into this digital edition.",
-  chinese: "本數位版尚未錄入本日的殉道聖人錄內容。",
-};
-const thomasBecket = {
-  latin: "Cantuariae in Anglia, commemoratio sancti Thomae Becket, episcopi et martyris, qui pro Ecclesiae libertate passus est.",
-  english:
-    "At Canterbury in England, the commemoration of Saint Thomas Becket, bishop and martyr, who suffered for the freedom of the Church.",
-  chinese:
-    "在英格蘭坎特伯雷，紀念主教、殉道者聖托馬斯·貝克特；他為教會的自由而受難。",
-};
 
 for (const [month, monthSlug, days] of months) {
   for (let day = 1; day <= days; day += 1) {
     const dayNumber = String(day).padStart(2, "0");
-    const isToday = monthSlug === "december" && dayNumber === "29";
-    const text = isToday ? thomasBecket : unavailable;
-    const title = `${month} ${day}`;
-    const markdown = `---
-month: "${month}"
-monthSlug: "${monthSlug}"
-day: "${dayNumber}"
-title: "${title}"
-latin: "${text.latin}"
-english: "${text.english}"
-chinese: "${text.chinese}"
-available: ${isToday}
----
+    const filePath = join(root.pathname, monthSlug, dayNumber, "index.md");
+    try {
+      await access(filePath);
+      continue;
+    } catch {}
 
-${isToday ? "" : "This calendar date is ready for its entries from a chosen edition of the Roman Martyrology."}
-`;
-    const directory = join(root.pathname, monthSlug, dayNumber);
-    await mkdir(directory, { recursive: true });
-    await writeFile(join(directory, "index.md"), markdown);
+    const markdown = [
+      "---",
+      "month: \"" + month + "\"",
+      "monthSlug: \"" + monthSlug + "\"",
+      "day: \"" + dayNumber + "\"",
+      "title: \"" + month + " " + day + "\"",
+      "available: false",
+      "---",
+      "",
+    ].join("\n");
+    await mkdir(dirname(filePath), { recursive: true });
+    await writeFile(filePath, markdown);
   }
 }

@@ -1,5 +1,5 @@
 ---
-import { getCollection, render } from "astro:content";
+import { getCollection } from "astro:content";
 import SiteLayout from "../../layouts/SiteLayout.astro";
 
 export async function getStaticPaths() {
@@ -20,11 +20,40 @@ entries.sort((a, b) =>
   Number(a.data.day) - Number(b.data.day),
 );
 const { entry } = Astro.props;
-const { Content } = await render(entry);
 const current = entries.findIndex(({ id }) => id === entry.id);
 const previous = entries[(current - 1 + entries.length) % entries.length];
 const next = entries[(current + 1) % entries.length];
 const { month, day, title, available } = entry.data;
+type Commemoration = { title: string; latin: string[]; english: string[]; chinese: string[] };
+const commemorations: Commemoration[] = [];
+let currentCommemoration: Commemoration | undefined;
+let currentLanguage: "latin" | "english" | "chinese" | undefined;
+
+for (const line of (entry.body ?? "").split(/\r?\n/)) {
+  const commemorationHeading = line.match(/^##\s+(.+?)\s*$/);
+  if (commemorationHeading) {
+    if (currentCommemoration) commemorations.push(currentCommemoration);
+    currentCommemoration = {
+      title: commemorationHeading[1],
+      latin: [],
+      english: [],
+      chinese: [],
+    };
+    currentLanguage = undefined;
+    continue;
+  }
+  const languageHeading = line.match(/^###\s+(Latin|English|Chinese)\s*$/i);
+  if (languageHeading) {
+    currentLanguage = languageHeading[1].toLowerCase() as "latin" | "english" | "chinese";
+    continue;
+  }
+  if (currentCommemoration && currentLanguage) currentCommemoration[currentLanguage].push(line);
+}
+if (currentCommemoration) commemorations.push(currentCommemoration);
+const paragraphs = (lines: string[]) =>
+  lines.join("\n").trim().split(/\n\s*\n/).map((paragraph) =>
+    paragraph.trim().replace(/\s*\n\s*/g, " "),
+  ).filter(Boolean);
 const basePath = import.meta.env.BASE_URL.endsWith("/")
   ? import.meta.env.BASE_URL
   : `${import.meta.env.BASE_URL}/`;
@@ -45,8 +74,39 @@ const dayPath = (item: typeof entry) => `${basePath}${item.data.monthSlug}/${ite
       </nav>
     </div>
 
+    <div class="language-tabs" role="group" aria-label="Choose martyrology language">
+      <button type="button" data-language-column="1" aria-pressed="true">Latin</button>
+      <button type="button" data-language-column="2" aria-pressed="false">English</button>
+      <button type="button" data-language-column="3" aria-pressed="false">中文</button>
+    </div>
     <article class="entry-content">
-      <Content />
+      <table>
+        <thead>
+          <tr><th scope="col">Latin</th><th scope="col">English</th><th scope="col">Chinese</th></tr>
+        </thead>
+        <tbody>
+          {commemorations.map((commemoration) => (
+            <>
+              <tr class="commemoration-heading"><th colspan="3" scope="rowgroup">{commemoration.title}</th></tr>
+              <tr>
+                <td>{paragraphs(commemoration.latin).map((paragraph) => <p>{paragraph}</p>)}</td>
+                <td>{paragraphs(commemoration.english).map((paragraph) => <p>{paragraph}</p>)}</td>
+                <td>{paragraphs(commemoration.chinese).map((paragraph) => <p>{paragraph}</p>)}</td>
+              </tr>
+            </>
+          ))}
+          <tr class="conclusion-row">
+            <td><strong>V.</strong> Et alibi aliorum plurimorum sanctorum Martyrum et Confessorum, atque sanctarum Virginum.</td>
+            <td><strong>V.</strong> And in other places, many other Holy Martyrs, Confessors and Holy Virgins.</td>
+            <td><strong>啟：</strong> 此外，各地尚有諸多聖殉道者、聖精修者及聖貞女。</td>
+          </tr>
+          <tr class="conclusion-row">
+            <td><strong>R.</strong> Deo gratias.</td>
+            <td><strong>R.</strong> Thanks be to God.</td>
+            <td><strong>應：</strong> 感謝天主。</td>
+          </tr>
+        </tbody>
+      </table>
     </article>
     {!available && <p class="entry-unavailable">Browse another date using the arrows, or return to the calendar.</p>}
   </div>
