@@ -5,10 +5,11 @@ title: Documentation
 
 # Martyrologium Romanum
 
-A multilingual Astro calendar for the Roman Martyrology, with daily pages in
-Latin, English, and Chinese.
+A multilingual Astro calendar for the Roman Martyrology, with daily entries in Latin, English, and Chinese.
 
-## Development
+## Quick start
+
+Use Node.js 22.23.4 or later.
 
 ### 1. Install dependencies
 
@@ -22,24 +23,54 @@ npm install
 npm run dev
 ```
 
+Astro prints the local address in the terminal. Open it in a browser to preview changes.
+
 ### 3. Build the site
 
 ```sh
 npm run build
 ```
 
+The build creates the static site in `dist/`. The build command also refreshes the Documentation page from this README.
+
 ## Calendar content
 
-Daily Markdown files live in `src/content/martyrologium/<month>/<day>/index.md`.
-Keep the date, month, title, and available flag in YAML frontmatter. Each date
-file has one Markdown section for Latin, English, and Chinese. Put all of that
-day's text directly under the matching language heading; no saint-name headings
-or manual table markup are needed. The site lays the three sections out as
-columns and adds the V./R. conclusion automatically. Blank lines create separate
-paragraphs. Set available to true when a date has transcribed content. The
-calendar includes every Gregorian date, including February 29, and does not
-populate missing commemorations with guesses.
+Each date has a Markdown file at `src/content/martyrologium/<month>/<day>/index.md`. Month folders use lowercase names, and the day folder uses two digits, such as `december/09`.
 
-The December 29 page includes the commemoration of Saint Thomas Becket and
-other saints remembered that day. Update the Markdown files with sourced
-editions and reviewed translations when expanding the daily texts.
+The YAML frontmatter stores calendar metadata:
+
+```yaml
+month: "December"
+monthSlug: "december"
+day: "29"
+title: "December 29"
+available: true
+```
+
+Keep the three language sections in the Markdown body. Paste the day's full text under its matching heading; do not add a saint-name heading or manually build a table.
+
+```md
+### Latin
+
+Latin text for the date.
+
+### English
+
+English text for the date.
+
+### Chinese
+
+Chinese text for the date.
+```
+
+Blank lines separate paragraphs. The date page automatically places the three sections in Latin, English, and Chinese columns and adds the V./R. conclusion at the bottom. Do not type the conclusion into the daily entry.
+
+Set `available: true` once a date has transcribed content. Keep it `false` while the sections are empty. The calendar has an entry for every Gregorian date, including February 29; missing commemorations are left blank rather than guessed. When expanding an entry, use a named edition as the source and review each translation.
+
+The `scripts/generate-calendar.mjs` script creates missing date files with the standard metadata and language headings. It skips files that already exist, so it will not replace edited content.
+
+## Site pages and deployment
+
+Page components live in `src/pages/`, and shared layout and styling live in `src/layouts/`. Astro's site and project path are configured in `astro.config.mjs`; the current GitHub Pages address uses the `/martyrologium-romanum/` base path.
+
+The GitHub Actions workflow in `.github/workflows/astro.yml` builds and deploys the site when changes reach `main`. It also regenerates `src/pages/documentation.md` from this README and commits that generated page as `github-actions[bot]` when the content changes. Edit this README to update the Documentation page; the generated Markdown file should not be edited directly.

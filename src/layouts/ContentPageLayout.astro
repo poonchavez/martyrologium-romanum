@@ -2,10 +2,11 @@
 import SiteLayout from "./SiteLayout.astro";
 
 const { frontmatter } = Astro.props;
+const isAboutPage = frontmatter.title === "About";
 ---
 
 <SiteLayout title={frontmatter.title}>
-  <div class="shell month-page content-page">
+  <div class:list={["shell", "month-page", "content-page", { "about-page": isAboutPage }]}>
     <slot />
   </div>
 </SiteLayout>
