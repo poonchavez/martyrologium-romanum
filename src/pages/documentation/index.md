@@ -1,5 +1,5 @@
 ---
-layout: ../layouts/ContentPageLayout.astro
+layout: ../../layouts/ContentPageLayout.astro
 title: Documentation
 ---
 
@@ -41,7 +41,7 @@ npm run build
 npm run preview
 ```
 
-The build writes the static site to `dist/`. The `build` command also refreshes `src/pages/documentation.md` from this README. After building, `npm run preview` serves the generated site locally.
+The build writes the static site to `dist/`. The `build` command also refreshes `src/pages/documentation/index.md` from this README. After building, `npm run preview` serves the generated site locally.
 
 ## Calendar content
 
@@ -94,14 +94,16 @@ Run `scripts/generate-calendar.mjs` to create any missing date files with the ex
 - `src/layouts/` contains the shared site and content page layouts, including shared styling and navigation.
 - `scripts/` contains scripts for generating calendar files and syncing the documentation page.
 
-The GitHub repository contains the site's source, content, and assets. It is not a separately published website. The live site is [Martyrologium Romanum on Cloudflare Pages](https://martyrologium-romanum.pages.dev/).
+The GitHub repository contains the site's source, content, and assets. It is not a separately published website. The live sites are [Martyrologium Romanum on Cloudflare Pages](https://martyrologium-romanum.pages.dev/) and [Martyrologium Romanum on GitHub Pages](https://poonchavez.github.io/martyrologium-romanum/).
 
 ## Deployment
 
-The Astro configuration targets the domain root, so site routes and assets are served from `/`. To configure Cloudflare Pages, connect this repository and the `main` branch, set the build command to `npm run build:cloudflare`, and set the output directory to `dist`.
+Cloudflare Pages builds from the domain root, so routes and assets are served from `/`. Connect this repository and the `main` branch to Cloudflare Pages, set the build command to `npm run build:cloudflare`, and set the output directory to `dist`.
 
-The `build:cloudflare` command syncs the documentation and builds the site with the Cloudflare Pages production URL. The same command can be run locally to create a production build.
+The GitHub Actions workflow runs when changes are pushed to `main` or when manually dispatched. It syncs the documentation, builds the Cloudflare version, then builds and publishes the GitHub Pages version. The GitHub Pages build uses `/martyrologium-romanum/` as its base path because it is hosted under the repository name. The deployment appears in the repository's GitHub Pages environment.
+
+Cloudflare Pages remains connected to the repository and deploys its root-path build from pushes to `main`. For local production builds, use `npm run build:cloudflare` for Cloudflare Pages or `npm run build:github-pages` for GitHub Pages.
 
 ## Updating the documentation page
 
-This README is the source for the site's Documentation page. The GitHub Actions workflow in `.github/workflows/site-check.yml` syncs this file to `src/pages/documentation.md` and checks the Cloudflare build. Edit the README when changing documentation; the generated Markdown file is refreshed by the build and should not be edited directly.
+This README is the source for the English Documentation page. The GitHub Actions workflow in `.github/workflows/site-check.yml` syncs it to `src/pages/documentation/index.md` and builds both hosting versions. Edit this README when changing English documentation; the generated English Markdown file is refreshed by the build and should not be edited directly. The Traditional Chinese translation is maintained manually in `src/pages/documentation/zh.md`; update the corresponding Chinese sections when the English documentation changes.

@@ -1,0 +1,110 @@
+---
+layout: ../../layouts/ContentPageLayout.astro
+title: Documentation
+language: zh-Hant
+---
+
+# 羅馬殉道聖人錄
+
+本網站以每日條目呈現羅馬殉道聖人錄，提供拉丁文、英文及中文，並設有全年日期日曆以供瀏覽。
+
+## 專案概覽
+
+本網站以 Astro 建置，並以靜態網站形式發佈於 Cloudflare Pages。每日條目以 Markdown 格式存放於此儲存庫，由 Astro 產生日期頁面及日曆。日期瀏覽器及首頁的 **開啟今日條目** 連結，會使用瀏覽器自動偵測的使用者本地時區。
+
+日曆內容以 2004 年《*Editio typica altera*》為依據。拉丁文取自 [Internet Archive 所藏 2004 年拉丁文版本](https://archive.org/details/MartRom2004)，英文譯文取自 [GCatholic 的 2004 年殉道錄](https://gcatholic.org/saints/data/martyrology2004-1a)。中文則由 ChatGPT 譯為文言文。
+
+## 本機開發
+
+### 系統需求
+
+- Node.js 22.23.4 或更新版本
+- npm
+
+### 安裝相依套件
+
+```sh
+npm install
+```
+
+### 啟動開發伺服器
+
+```sh
+npm run dev
+```
+
+Astro 會在終端機顯示本機開發網址。請在瀏覽器開啟該網址預覽網站。開發期間修改原始檔案後，畫面會即時更新。
+
+### 建置及預覽網站
+
+```sh
+npm run build
+npm run preview
+```
+
+建置後的靜態網站會輸出至 `dist/`。`build` 指令亦會根據本 README 更新 `src/pages/documentation/index.md`。完成建置後，可用 `npm run preview` 在本機預覽產生的網站。
+
+## 日曆內容
+
+### 檔案結構
+
+每個日期均有一個 Markdown 檔案，路徑為 `src/content/martyrologium/<month>/<day>/index.md`。月份資料夾使用小寫英文月份名稱，日期資料夾使用兩位數字。例如，12 月 9 日的檔案位於 `src/content/martyrologium/december/09/index.md`。
+
+每個檔案開首均以 YAML frontmatter 記錄日期資料：
+
+```yaml
+month: "December"
+monthSlug: "december"
+day: "29"
+title: "December 29"
+available: true
+```
+
+`month` 是顯示用的月份名稱，`monthSlug` 是網址使用的小寫名稱，`day` 是兩位數日期，`title` 是頁面標題。條目完成謄錄及校訂後，將 `available` 設為 `true`；語言欄仍未填寫時則保持 `false`。
+
+### 條目格式
+
+內文請依下列次序分為三個部分：
+
+```md
+### Latin
+
+該日期的拉丁文。
+
+### English
+
+該日期的英文。
+
+### Chinese
+
+該日期的中文。
+```
+
+段落之間請留一個空行，並將各語言全文置於對應標題之下。請勿加入聖人名稱標題或在 Markdown 檔案中自行建立表格；日期頁面會自動將三種語言排成欄位，並附上固定的 V./R. 結語。因此，條目內文毋須重複輸入該結語。
+
+日曆涵蓋所有公曆日期，包括 2 月 29 日。若內容尚未備妥，請保留空白；不要推測或自行補入紀念日。新增或修訂內容時，請註明所據版本，並依據該版本校對謄錄及譯文。
+
+### 建立缺少的日期檔案
+
+執行 `scripts/generate-calendar.mjs` 可為尚未建立的日期產生檔案，並加入預設 frontmatter 及語言標題。此指令會略過已存在的檔案，不會覆寫其中內容。
+
+## 網站結構
+
+- `src/pages/` 存放首頁、日期頁面及其他網站頁面。
+- `src/content/martyrologium/` 存放每日條目。
+- `src/layouts/` 存放共用網站版面與內容頁版面，包括共用樣式及導覽。
+- `scripts/` 存放建立日曆檔案及同步文件頁面的指令碼。
+
+GitHub 儲存庫包含網站的原始碼、內容及資源檔案，並非另一個獨立發佈的網站。網站目前發佈於 [Cloudflare Pages](https://martyrologium-romanum.pages.dev/) 及 [GitHub Pages](https://poonchavez.github.io/martyrologium-romanum/)。
+
+## 部署
+
+Cloudflare Pages 以網域根目錄建置網站，因此路由及資源均由 `/` 提供。請將此儲存庫的 `main` 分支連接至 Cloudflare Pages，建置指令設為 `npm run build:cloudflare`，輸出資料夾設為 `dist`。
+
+GitHub Actions 工作流程會在推送變更至 `main` 分支或手動執行時啟動。流程會同步文件、建置 Cloudflare 版本，再建置並發佈 GitHub Pages 版本。由於 GitHub Pages 網址使用儲存庫名稱作為路徑，該版本的基底路徑為 `/martyrologium-romanum/`。部署記錄會顯示於儲存庫的 `github-pages` 環境。
+
+Cloudflare Pages 仍會連接此儲存庫，並在 `main` 分支更新時使用根目錄路徑建置及部署。若要在本機建立正式版本，Cloudflare Pages 請執行 `npm run build:cloudflare`；GitHub Pages 請執行 `npm run build:github-pages`。
+
+## 更新文件頁面
+
+README 是網站英文文件頁面的來源。GitHub Actions 工作流程 `.github/workflows/site-check.yml` 會將其同步至 `src/pages/documentation/index.md`，並建置 Cloudflare 及 GitHub Pages 版本。修改英文文件時，請編輯 README；建置時會重新產生英文 Markdown 文件頁面，請勿直接修改產生的檔案。繁體中文譯文由人工維護於 `src/pages/documentation/zh.md`；英文文件有變更時，請一併更新相應的中文段落。

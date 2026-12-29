@@ -8,6 +8,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "node scripts/sync-documentation.mjs && astro build",
+    "build:github-pages": "node scripts/sync-documentation.mjs && astro build --site https://poonchavez.github.io --base /martyrologium-romanum/",
     "preview": "astro preview",
     "build:cloudflare": "node scripts/sync-documentation.mjs && astro build --site https://martyrologium-romanum.pages.dev --base /"
   },

@@ -4,25 +4,41 @@ import SiteLayout from "./SiteLayout.astro";
 const { frontmatter } = Astro.props;
 const isAboutPage = frontmatter.title === "About";
 const isDocumentationPage = frontmatter.title === "Documentation";
+const isChineseDocumentation = frontmatter.language === "zh-Hant";
+const basePath = import.meta.env.BASE_URL.endsWith("/")
+  ? import.meta.env.BASE_URL
+  : `${import.meta.env.BASE_URL}/`;
 ---
 
 <SiteLayout title={frontmatter.title}>
   <div class:list={["shell", "month-page", "content-page", { "about-page": isAboutPage }]}>
     {isDocumentationPage ? (
       <div class="documentation-layout">
-        <div class="documentation-body"><slot /></div>
         <aside class="documentation-toc" aria-label="Documentation table of contents">
+          <label class="documentation-language" for="documentation-language">
+            <span>{isChineseDocumentation ? "語言" : "Language"}</span>
+            <select id="documentation-language" aria-label={isChineseDocumentation ? "選擇文件語言" : "Choose documentation language"}>
+              <option value={`${basePath}documentation/`} selected={!isChineseDocumentation}>English</option>
+              <option value={`${basePath}documentation/zh/`} selected={isChineseDocumentation}>中文（繁體）</option>
+            </select>
+          </label>
           <nav aria-labelledby="documentation-toc-title">
-            <h2 id="documentation-toc-title">On this page</h2>
+            <h2 id="documentation-toc-title">{isChineseDocumentation ? "本頁目錄" : "On this page"}</h2>
             <ol id="documentation-toc-list"></ol>
           </nav>
         </aside>
+        <div class="documentation-body"><slot /></div>
       </div>
     ) : <slot />}
   </div>
 </SiteLayout>
 
 <script>
+  const languageSelect = document.querySelector<HTMLSelectElement>("#documentation-language");
+  languageSelect?.addEventListener("change", () => {
+    if (languageSelect.value) window.location.href = languageSelect.value;
+  });
+
   const tocList = document.querySelector<HTMLOListElement>("#documentation-toc-list");
   const tocPanel = document.querySelector<HTMLElement>(".documentation-toc");
   if (tocList && tocPanel) {
