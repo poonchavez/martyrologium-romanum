@@ -10,15 +10,23 @@ Latin, English, and Chinese.
 
 ## Development
 
-```sh
-# Install dependencies
-npm install
+### 1. Install dependencies
 
-# Start the local site
+```sh
+npm install
+```
+
+### 2. Start the development server
+
+```sh
 npm run dev
 ```
 
-Build the static site with `npm run build`.
+### 3. Build the site
+
+```sh
+npm run build
+```
 
 ## Calendar content
 

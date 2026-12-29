@@ -5,11 +5,17 @@ title: About
 
 # About Martyrologium Romanum
 
-The Roman Martyrology (Martyrologium Romanum) is presented here as a day-by-day calendar, with entries in Latin, English, and Chinese. Browse a date to read its commemoration and move through the year using the calendar or the previous and next day controls.
+The *Martyrologium Romanum*, or Roman Martyrology, is the Church’s calendar of saints and blesseds remembered on each day of the year. Its entries bring together witnesses from different places and periods, especially martyrs, alongside confessors, virgins, and others known for lives of holiness.
 
-The site identifies dates whose text has not yet been transcribed. Available entries are concise renderings and may vary from the wording of a particular edition.
+This project presents the daily entries in Latin, English, and Chinese. Browse a date to read its commemoration and move through the year using the calendar or the previous and next day controls. Dates still awaiting transcription are marked accordingly; entries may vary in wording between editions.
 
-<br>
+## A brief history
+
+The earliest martyrologies grew from local church calendars that recorded the anniversaries of martyrs and other saints. Over time, these local records were collected and expanded, creating calendars that remembered holy people across many regions and generations.
+
+Pope Gregory XIII promulgated the *Martyrologium Romanum* for liturgical use on 14 January 1584. The first post-Conciliar revision was promulgated by Pope John Paul II on 29 June 2001. It followed the Roman tradition while incorporating further historical martyrdoms and the names of saints and blesseds.
+
+[Read the Vatican’s account of the Martyrology’s history](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html) in the *Directory on Popular Piety and the Liturgy*, §§ 227–228.
 
 # About the developer
 
