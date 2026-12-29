@@ -13,8 +13,6 @@ The earliest martyrologies grew from local church calendars that recorded the an
 
 Pope Gregory XIII promulgated the *Martyrologium Romanum* for liturgical use on 14 January 1584. The first post-Conciliar revision was promulgated by Pope John Paul II on 29 June 2001. It followed the Roman tradition while incorporating further historical martyrdoms and the names of saints and blesseds.
 
-[Read the Vatican’s account of the Martyrology’s history](https://www.vatican.va/roman_curia/congregations/ccdds/documents/rc_con_ccdds_doc_20020513_vers-direttorio_en.html) in the *Directory on Popular Piety and the Liturgy*, §§ 227–228.
-
 <br><br>
 
 # About the developer
