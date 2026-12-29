@@ -77,8 +77,14 @@ const monthEntries = months.map((monthSlug) => ({
     "july", "august", "september", "october", "november", "december",
   ];
   const now = new Date();
-  const month = monthNames[now.getMonth()];
-  const day = String(now.getDate()).padStart(2, "0");
+  const selectedTimezone = window.localStorage.getItem("martyrologium-timezone") || "local";
+  const today = selectedTimezone === "local"
+    ? new Date(Date.UTC(now.getFullYear(), now.getMonth(), now.getDate()))
+    : new Date(now.getTime() + Number(selectedTimezone) * 60_000);
+  const monthIndex = selectedTimezone === "local" ? now.getMonth() : today.getUTCMonth();
+  const dayNumber = selectedTimezone === "local" ? now.getDate() : today.getUTCDate();
+  const month = monthNames[monthIndex];
+  const day = String(dayNumber).padStart(2, "0");
   const dateLabel = document.querySelector("#today-date");
   const todayLink = document.querySelector<HTMLAnchorElement>("#today-link");
   const todayCell = document.querySelector<HTMLAnchorElement>(
@@ -89,7 +95,8 @@ const monthEntries = months.map((monthSlug) => ({
     dateLabel.textContent = new Intl.DateTimeFormat(undefined, {
       month: "long",
       day: "numeric",
-    }).format(now);
+      timeZone: "UTC",
+    }).format(new Date(Date.UTC(selectedTimezone === "local" ? now.getFullYear() : today.getUTCFullYear(), monthIndex, dayNumber)));
   }
   const basePath = import.meta.env.BASE_URL.endsWith("/")
     ? import.meta.env.BASE_URL
