@@ -66,6 +66,10 @@ The `scripts/generate-calendar.mjs` script creates missing date files with the s
 
 ## Site pages and deployment
 
-Page components live in `src/pages/`, and shared layout and styling live in `src/layouts/`. Astro's site and project path are configured in `astro.config.mjs`; the current GitHub Pages address uses the `/martyrologium-romanum/` base path.
+Page components live in `src/pages/`, and shared layout and styling live in `src/layouts/`.
 
-The GitHub Actions workflow in `.github/workflows/astro.yml` builds and deploys the site when changes reach `main`. It also regenerates `src/pages/documentation.md` from this README and commits that generated page as `github-actions[bot]` when the content changes. Edit this README to update the Documentation page; the generated Markdown file should not be edited directly.
+The site is available at both [GitHub Pages](https://poonchavez.github.io/martyrologium-romanum/) and [Cloudflare Pages](https://martyrologium-romanum.pages.dev/). The GitHub Pages build uses the `/martyrologium-romanum/` base path; the Cloudflare Pages build uses the domain root so its routes and assets resolve correctly.
+
+Use `npm run build` for the GitHub Pages base path, or `npm run build:cloudflare` for the Cloudflare Pages root path. In Cloudflare Pages project settings, use `npm run build:cloudflare` as the build command and `dist` as the output directory.
+
+The GitHub Actions workflow in `.github/workflows/astro.yml` builds and deploys to GitHub Pages when changes reach `main`. It also regenerates `src/pages/documentation.md` from this README and commits that generated page as `github-actions[bot]` when the content changes. Edit this README to update the Documentation page; the generated Markdown file should not be edited directly.

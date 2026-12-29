@@ -83,6 +83,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
         object-fit: cover;
       }
       .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .08em; }
+      .brand small [lang="zh-Hant"] { font-family: "Songti TC", "Noto Serif CJK TC", serif; letter-spacing: 0; }
       .site-nav { display: flex; align-items: center; }
       .nav-panel { display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); }
       .menu-toggle { display: none; place-items: center; width: 42px; height: 42px; padding: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--card); color: var(--red); cursor: pointer; }
@@ -221,6 +222,9 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .entry-unavailable { margin-top: 18px; color: var(--muted); font-size: 13px; }
       footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
       .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; }
+      .footer-sites { display: flex; gap: 12px; }
+      .footer-sites a { color: var(--red); text-decoration: none; }
+      .footer-sites a:hover { text-decoration: underline; }
       @media (prefers-reduced-motion: reduce) {
         *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; scroll-behavior: auto !important; }
       }
@@ -266,7 +270,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       <div class="shell masthead-inner">
         <a class="brand" href={basePath}>
           <img class="brand-mark" src={basePath + "favicon.svg"} alt="" aria-hidden="true" />
-          <span>MARTYROLOGIUM ROMANUM<small>THE ROMAN MARTYROLOGY • 羅馬殉道聖人錄</small></span>
+          <span>MARTYROLOGIUM ROMANUM<small>THE ROMAN MARTYROLOGY • <span lang="zh-Hant">羅馬殉道聖人錄</span></small></span>
         </a>
         <nav class="site-nav" aria-label="Main navigation">
           <button class="menu-toggle" type="button" aria-label="Open navigation menu" aria-expanded="false" aria-controls="main-navigation-menu">
@@ -303,7 +307,11 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
     <footer>
       <div class="shell footer-inner">
         <span>Martyrologium Romanum</span>
-        <span>© Martyrologium Romanum MMXXVI. All rights reserved.</span>
+        <div class="footer-sites" aria-label="Website mirrors">
+          <a href="https://poonchavez.github.io/martyrologium-romanum/">GitHub Pages</a>
+          <a href="https://martyrologium-romanum.pages.dev/">Cloudflare Pages</a>
+        </div>
+        <span>© MMXXVI. All rights reserved.</span>
       </div>
     </footer>
     <script>
