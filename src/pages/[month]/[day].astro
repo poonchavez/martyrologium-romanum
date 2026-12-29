@@ -20,10 +20,15 @@ entries.sort((a, b) =>
   Number(a.data.day) - Number(b.data.day),
 );
 const { entry } = Astro.props;
+const { month, monthSlug, day, title, available } = entry.data;
 const current = entries.findIndex(({ id }) => id === entry.id);
 const previous = entries[(current - 1 + entries.length) % entries.length];
 const next = entries[(current + 1) % entries.length];
-const { month, day, title, available } = entry.data;
+const monthOptions = monthOrder.flatMap((slug) => {
+  const firstEntry = entries.find(({ data }) => data.monthSlug === slug);
+  return firstEntry ? [{ slug, name: firstEntry.data.month }] : [];
+});
+const datesInMonth = entries.filter(({ data }) => data.monthSlug === monthSlug);
 const languageContent = { latin: [] as string[], english: [] as string[], chinese: [] as string[] };
 let currentLanguage: "latin" | "english" | "chinese" | undefined;
 
@@ -59,6 +64,32 @@ const dayPath = (item: typeof entry) => `${basePath}${item.data.monthSlug}/${ite
       </nav>
     </div>
 
+    <nav class="date-browser" aria-label="Browse by month and date">
+      <label class="date-browser-field">
+        <span>Month</span>
+        <select id="month-browser" aria-label="Choose a month">
+          {monthOptions.map(({ slug, name }) => (
+            <option value={slug} data-days={entries.filter(({ data: date }) => date.monthSlug === slug).length} selected={slug === monthSlug}>{name}</option>
+          ))}
+        </select>
+      </label>
+      <label class="date-browser-field">
+        <span>Dates</span>
+        <select id="date-browser" aria-label="Choose a date in this month">
+          {datesInMonth.map(({ data }) => (
+            <option value={data.day} selected={data.day === day}>{Number(data.day)}</option>
+          ))}
+        </select>
+      </label>
+      <label class="date-browser-field">
+        <span>Today</span>
+        <select id="today-browser" aria-label="Open today's martyrology">
+          <option value="">Today</option>
+          <option value="today">Open today's martyrology</option>
+        </select>
+      </label>
+    </nav>
+
     <div class="language-tabs" role="group" aria-label="Choose martyrology language">
       <button type="button" data-language-column="1" aria-pressed="true">Latin</button>
       <button type="button" data-language-column="2" aria-pressed="false">English</button>
@@ -91,3 +122,45 @@ const dayPath = (item: typeof entry) => `${basePath}${item.data.monthSlug}/${ite
     {!available && <p class="entry-unavailable">Browse another date using the arrows, or return to the calendar.</p>}
   </div>
 </SiteLayout>
+
+<script>
+  const monthBrowser = document.querySelector<HTMLSelectElement>("#month-browser");
+  const dateBrowser = document.querySelector<HTMLSelectElement>("#date-browser");
+  const todayBrowser = document.querySelector<HTMLSelectElement>("#today-browser");
+  const basePath = import.meta.env.BASE_URL.endsWith("/")
+    ? import.meta.env.BASE_URL
+    : import.meta.env.BASE_URL + "/";
+  const monthSlugs = [
+    "january", "february", "march", "april", "may", "june",
+    "july", "august", "september", "october", "november", "december",
+  ];
+  const goToDate = (monthSlug: string, dayNumber: number) => {
+    const paddedDay = String(dayNumber).padStart(2, "0");
+    window.location.href = basePath + monthSlug + "/" + paddedDay + "/";
+  };
+
+  monthBrowser?.addEventListener("change", () => {
+    if (!monthBrowser || !dateBrowser) return;
+    const daysInMonth = Number(monthBrowser.selectedOptions[0]?.dataset.days || 31);
+    goToDate(monthBrowser.value, Math.min(Number(dateBrowser.value), daysInMonth));
+  });
+  dateBrowser?.addEventListener("change", () => {
+    if (monthBrowser && dateBrowser) goToDate(monthBrowser.value, Number(dateBrowser.value));
+  });
+
+  if (todayBrowser) {
+    const today = new Date();
+    const todayMonth = monthSlugs[today.getMonth()];
+    const todayDay = String(today.getDate()).padStart(2, "0");
+    const todayLabel = new Intl.DateTimeFormat(undefined, {
+      month: "short",
+      day: "numeric",
+    }).format(today);
+    const todayOption = todayBrowser.querySelector<HTMLOptionElement>('option[value="today"]');
+    if (todayOption) todayOption.textContent = "Open " + todayLabel;
+    todayBrowser.addEventListener("change", () => {
+      if (todayBrowser.value === "today") goToDate(todayMonth, Number(todayDay));
+      todayBrowser.value = "";
+    });
+  }
+</script>

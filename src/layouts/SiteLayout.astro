@@ -201,6 +201,9 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .day-heading .eyebrow { margin-bottom: 10px; }
       .day-controls { display: flex; gap: 8px; padding-bottom: 5px; }
       .day-controls a { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--line); border-radius: 7px; color: var(--red); text-decoration: none; font-size: 18px; }
+      .date-browser { display: flex; align-items: end; gap: 10px; margin: -12px 0 26px; }
+      .date-browser-field { display: grid; min-width: 120px; gap: 4px; color: var(--muted); font-size: 12px; }
+      .date-browser-field select { width: 100%; height: 42px; padding: 0 30px 0 12px; border: 1px solid var(--line); border-radius: 7px; background: var(--card); color: var(--red); font: inherit; font-size: 15px; }
       .language-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
       .language-card { min-height: 215px; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
       .language-label { display: flex; align-items: center; gap: 9px; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--red); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
@@ -261,6 +264,10 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
         .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
         .day-heading { align-items: flex-start; }
         .day-controls { padding-top: 29px; }
+        .date-browser { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: -8px; }
+        .date-browser-field { min-width: 0; }
+        .date-browser-field select { padding-left: 8px; padding-right: 24px; }
+        #today-browser { font-size: 13px; }
         .footer-inner { flex-direction: column; }
       }
     </style>
@@ -308,8 +315,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       <div class="shell footer-inner">
         <span>Martyrologium Romanum</span>
         <div class="footer-sites" aria-label="Website mirrors">
-          <a href="https://poonchavez.github.io/martyrologium-romanum/">GitHub Pages</a>
-          <a href="https://martyrologium-romanum.pages.dev/">Cloudflare Pages</a>
+          <a target="_blank" href="https://github.com/poonchavez/martyrologium-romanum/">Source code</a>
         </div>
         <span>© MMXXVI. All rights reserved.</span>
       </div>
