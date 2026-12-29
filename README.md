@@ -16,12 +16,11 @@ Build the static site with `npm run build`.
 
 Daily Markdown files live in `src/content/martyrologium/<month>/<day>/index.md`.
 Keep the date, month, title, and `available` flag in the YAML frontmatter. Put
-commemorations in the Markdown body under a saint heading, with `### Latin`,
-`### English`, and `### Chinese` headings beneath it. Add another saint with
-another saint heading and repeat the language headings. Dates not yet
-transcribed can keep an empty body and `available: false`. The calendar includes
-every Gregorian date, including February 29, and does not populate missing
-commemorations with guesses.
+commemorations in the Markdown body as a table with Latin, English, and Chinese
+columns. Use one row per commemoration and keep the concluding responses in the
+last row. Dates not yet transcribed can keep only the concluding row and
+`available: false`. The calendar includes every Gregorian date, including
+February 29, and does not populate missing commemorations with guesses.
 
 The December 29 page includes a concise rendering of the commemoration of
 Saint Thomas Becket. Its wording is not a verbatim transcription of a named
