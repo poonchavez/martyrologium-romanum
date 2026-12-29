@@ -260,6 +260,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
           <div class="nav-panel" id="main-navigation-menu">
           <a class="nav-link" href={basePath} aria-current={Astro.url.pathname === basePath ? "page" : undefined}>Home</a>
           <a class="nav-link" href={`${basePath}about/`} aria-current={Astro.url.pathname.startsWith(`${basePath}about/`) ? "page" : undefined}>About</a>
+            <a class="nav-link" href={basePath + "documentation/"} aria-current={Astro.url.pathname.startsWith(basePath + "documentation/") ? "page" : undefined}>Documentation</a>
           <a class="nav-link" href={`${basePath}donate/`} aria-current={Astro.url.pathname.startsWith(`${basePath}donate/`) ? "page" : undefined}>Donate</a>
           <a class="nav-link" href={`${basePath}contact/`} aria-current={Astro.url.pathname.startsWith(`${basePath}contact/`) ? "page" : undefined}>Contact</a>
           <button class="search-trigger" type="button" aria-label="Search this website" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search">
