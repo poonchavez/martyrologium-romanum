@@ -1,0 +1,21 @@
+---
+import SiteLayout from "../layouts/SiteLayout.astro";
+const basePath = import.meta.env.BASE_URL;
+---
+
+<SiteLayout title="About">
+  <div class="shell month-page">
+    <p class="eyebrow">About this project</p>
+    <h1>A calendar of remembrance</h1>
+    <p class="hero-copy">
+      The Roman Martyrology is presented here as a day-by-day calendar, with entries in Latin,
+      English, and Chinese. Browse a date to read its commemoration and move through the year
+      using the calendar or the previous and next day controls.
+    </p>
+    <p class="hero-copy">
+      The site identifies dates whose text has not yet been transcribed. Available entries are
+      concise renderings and may vary from the wording of a particular edition.
+    </p>
+    <a class="button" href={`${basePath}#calendar`}>Explore the calendar <span aria-hidden="true">&nbsp;→</span></a>
+  </div>
+</SiteLayout>

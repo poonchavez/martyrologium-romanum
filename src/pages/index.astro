@@ -3,6 +3,7 @@ import { getCollection } from "astro:content";
 import SiteLayout from "../layouts/SiteLayout.astro";
 
 const entries = await getCollection("martyrologium");
+const basePath = import.meta.env.BASE_URL;
 const months = [
   "january", "february", "march", "april", "may", "june",
   "july", "august", "september", "october", "november", "december",
@@ -34,7 +35,7 @@ const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
         <p class="today-label">Today in the martyrology</p>
         <p class="today-date" id="today-date">December 29</p>
       </div>
-      <a class="button" id="today-link" href="/december/29/">Read today’s entry <span aria-hidden="true">&nbsp;→</span></a>
+      <a class="button" id="today-link" href={`${basePath}december/29/`}>Read today’s entry <span aria-hidden="true">&nbsp;→</span></a>
     </section>
 
     <section id="calendar" aria-labelledby="calendar-title">
@@ -55,7 +56,7 @@ const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
               {days.map(({ data }) => (
                 <a
                   class="date-link"
-                  href={`/${monthSlug}/${data.day}/`}
+                  href={`${basePath}${monthSlug}/${data.day}/`}
                   data-month={monthSlug}
                   data-day={data.day}
                   aria-label={`${name} ${Number(data.day)}`}
@@ -91,6 +92,6 @@ const weekdays = ["S", "M", "T", "W", "T", "F", "S"];
       day: "numeric",
     }).format(now);
   }
-  if (todayLink) todayLink.href = `/${month}/${day}/`;
+  if (todayLink) todayLink.href = `${import.meta.env.BASE_URL}${month}/${day}/`;
   todayCell?.classList.add("is-today");
 </script>

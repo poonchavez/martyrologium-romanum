@@ -1,5 +1,19 @@
 ---
+import { getCollection } from "astro:content";
+
 const { title = "The Roman Martyrology" } = Astro.props;
+const basePath = import.meta.env.BASE_URL;
+const searchEntries = (await getCollection("martyrologium")).map(({ data }) => ({
+  title: data.title,
+  month: data.month,
+  day: data.day,
+  monthSlug: data.monthSlug,
+  latin: data.latin,
+  english: data.english,
+  chinese: data.chinese,
+  available: data.available,
+}));
+const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
 ---
 
 <!doctype html>
@@ -13,12 +27,6 @@ const { title = "The Roman Martyrology" } = Astro.props;
     />
     <meta name="theme-color" content="#f7f4ec" />
     <title>{title} · Martyrologium Romanum</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap"
-      rel="stylesheet"
-    />
     <style is:global>
       :root {
         color-scheme: light;
@@ -30,7 +38,7 @@ const { title = "The Roman Martyrology" } = Astro.props;
         --green: #315940;
         --green-soft: #e9efe8;
         --gold: #b38745;
-        font-family: "DM Sans", sans-serif;
+        font-family: Garamond, "Times New Roman", serif;
         background: var(--paper);
         color: var(--ink);
         font-synthesis: none;
@@ -40,6 +48,7 @@ const { title = "The Roman Martyrology" } = Astro.props;
       * { box-sizing: border-box; }
       body { margin: 0; min-width: 320px; }
       a { color: inherit; }
+      .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
       .shell { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
       .masthead { border-bottom: 1px solid var(--line); }
       .masthead-inner {
@@ -65,11 +74,31 @@ const { title = "The Roman Martyrology" } = Astro.props;
         border-radius: 50%;
         background: var(--green);
         color: white;
-        font-family: "Playfair Display", serif;
+        font-family: Garamond, "Times New Roman", serif;
         font-size: 21px;
       }
       .brand small { display: block; color: var(--muted); font-size: 11px; font-weight: 500; letter-spacing: .08em; }
-      .nav-link { color: var(--green); text-decoration: none; font-size: 14px; font-weight: 600; }
+      .site-nav { display: flex; align-items: center; gap: clamp(12px, 2vw, 26px); }
+      .nav-link { color: #555b50; text-decoration: none; font-size: 13px; font-weight: 600; transition: color .15s; }
+      .nav-link:hover, .nav-link[aria-current="page"] { color: var(--green); }
+      .search-trigger { display: grid; place-items: center; width: 38px; height: 38px; padding: 0; border: 1px solid var(--line); border-radius: 50%; background: var(--card); color: var(--green); cursor: pointer; }
+      .search-trigger:hover { border-color: var(--green); background: var(--green-soft); }
+      .search-trigger svg { width: 17px; height: 17px; }
+      .search-overlay { position: fixed; inset: 0; z-index: 20; display: grid; place-items: start center; padding: min(16vh, 120px) 20px 24px; background: rgb(22 28 22 / 48%); backdrop-filter: blur(3px); }
+      .search-overlay[hidden] { display: none; }
+      .search-dialog { width: min(620px, 100%); overflow: hidden; border: 1px solid var(--line); border-radius: 14px; background: var(--card); box-shadow: 0 24px 80px rgb(20 28 20 / 25%); }
+      .search-form { display: flex; align-items: center; gap: 12px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+      .search-form svg { width: 20px; height: 20px; flex: 0 0 auto; color: var(--green); }
+      .search-input { flex: 1; min-width: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 17px; }
+      .search-input::placeholder { color: #98998f; }
+      .search-close { padding: 5px 8px; border: 1px solid var(--line); border-radius: 5px; background: var(--paper); color: var(--muted); font: inherit; font-size: 11px; cursor: pointer; }
+      .search-results { max-height: min(60vh, 460px); overflow: auto; padding: 8px; }
+      .search-hint, .search-empty { margin: 0; padding: 18px 14px; color: var(--muted); font-size: 13px; }
+      .search-result { display: block; padding: 12px 14px; border-radius: 8px; text-decoration: none; }
+      .search-result:hover, .search-result:focus-visible { outline: 0; background: var(--green-soft); }
+      .search-result strong { display: block; color: var(--ink); font-family: Garamond, "Times New Roman", serif; font-size: 17px; font-weight: 500; }
+      .search-result span { display: block; margin-top: 4px; color: var(--muted); font-size: 12px; line-height: 1.5; }
+      .search-result em { color: var(--green); font-style: normal; }
       main { min-height: calc(100vh - 150px); }
       .hero { padding: 66px 0 42px; max-width: 760px; }
       .eyebrow {
@@ -80,7 +109,7 @@ const { title = "The Roman Martyrology" } = Astro.props;
         letter-spacing: .18em;
         text-transform: uppercase;
       }
-      h1, h2, h3 { font-family: "Playfair Display", Georgia, serif; }
+      h1, h2, h3 { font-family: Garamond, "Times New Roman", serif; }
       h1 { margin: 0; font-size: clamp(38px, 6vw, 64px); font-weight: 500; letter-spacing: -.045em; line-height: 1.08; }
       .hero-copy { max-width: 620px; margin: 18px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
       .today-card {
@@ -96,7 +125,7 @@ const { title = "The Roman Martyrology" } = Astro.props;
       }
       .today-card p { margin: 0; }
       .today-label { color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-      .today-date { margin-top: 5px !important; font-family: "Playfair Display", serif; font-size: 24px; }
+      .today-date { margin-top: 5px !important; font-family: Garamond, "Times New Roman", serif; font-size: 24px; }
       .button {
         display: inline-flex;
         align-items: center;
@@ -151,15 +180,18 @@ const { title = "The Roman Martyrology" } = Astro.props;
       .language-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; }
       .language-card { min-height: 215px; padding: 22px; border: 1px solid var(--line); border-radius: 10px; background: var(--card); }
       .language-label { display: flex; align-items: center; gap: 9px; padding-bottom: 14px; border-bottom: 1px solid var(--line); color: var(--green); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
-      .language-label span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-family: "Playfair Display", serif; font-size: 12px; letter-spacing: 0; }
+      .language-label span { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--green-soft); color: var(--green); font-family: Garamond, "Times New Roman", serif; font-size: 12px; letter-spacing: 0; }
       .language-card p { margin: 16px 0 0; color: #45483f; font-size: 15px; line-height: 1.8; }
-      .language-card[lang="la"] p { font-family: "Playfair Display", Georgia, serif; font-size: 17px; }
-      .language-card[lang="zh-Hant"] p { font-family: "DM Sans", "PingFang TC", sans-serif; font-size: 16px; line-height: 1.9; }
+      .language-card[lang="la"] p { font-family: Garamond, "Times New Roman", serif; font-size: 17px; }
+      .language-card[lang="zh-Hant"] p { font-family: Garamond, "Songti TC", serif; font-size: 16px; line-height: 1.9; }
       .editorial-note { display: flex; gap: 12px; margin-top: 18px; padding: 16px 18px; border-radius: 8px; background: #f0ede5; color: var(--muted); font-size: 12px; line-height: 1.6; }
       .editorial-note strong { color: var(--ink); }
       footer { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; }
       .footer-inner { display: flex; justify-content: space-between; gap: 16px; padding: 22px 0; }
       @media (max-width: 760px) {
+        .masthead-inner { flex-wrap: wrap; padding: 12px 0; }
+        .site-nav { justify-content: space-between; width: 100%; gap: 8px; }
+        .nav-link { font-size: 12px; }
         .months { grid-template-columns: repeat(2, minmax(0, 1fr)); }
         .language-grid { grid-template-columns: 1fr; }
         .language-card { min-height: 0; }
@@ -168,6 +200,7 @@ const { title = "The Roman Martyrology" } = Astro.props;
       @media (max-width: 500px) {
         .shell { width: min(100% - 28px, 1120px); }
         .masthead-inner { min-height: 66px; }
+        .search-trigger { width: 34px; height: 34px; }
         .months { grid-template-columns: 1fr; }
         .today-card { align-items: flex-start; flex-direction: column; padding: 19px; margin-bottom: 42px; }
         .section-heading { align-items: flex-start; flex-direction: column; gap: 6px; }
@@ -180,13 +213,34 @@ const { title = "The Roman Martyrology" } = Astro.props;
   <body>
     <header class="masthead">
       <div class="shell masthead-inner">
-        <a class="brand" href="/">
+        <a class="brand" href={basePath}>
           <span class="brand-mark" aria-hidden="true">✦</span>
           <span>Martyrologium Romanum<small>THE ROMAN MARTYROLOGY</small></span>
         </a>
-        <a class="nav-link" href="/#calendar">Calendar</a>
+        <nav class="site-nav" aria-label="Main navigation">
+          <a class="nav-link" href={basePath} aria-current={Astro.url.pathname === basePath ? "page" : undefined}>Home</a>
+          <a class="nav-link" href={`${basePath}about/`} aria-current={Astro.url.pathname.startsWith(`${basePath}about/`) ? "page" : undefined}>About</a>
+          <a class="nav-link" href={`${basePath}#calendar`}>Calendar</a>
+          <a class="nav-link" href={`${basePath}donate/`} aria-current={Astro.url.pathname.startsWith(`${basePath}donate/`) ? "page" : undefined}>Donate</a>
+          <a class="nav-link" href={`${basePath}contact/`} aria-current={Astro.url.pathname.startsWith(`${basePath}contact/`) ? "page" : undefined}>Contact</a>
+          <button class="search-trigger" type="button" aria-label="Search this website" aria-haspopup="dialog" aria-expanded="false" aria-controls="site-search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          </button>
+        </nav>
       </div>
     </header>
+    <div class="search-overlay" id="site-search" hidden>
+      <section class="search-dialog" role="dialog" aria-modal="true" aria-labelledby="search-title">
+        <h2 id="search-title" class="sr-only">Search this website</h2>
+        <form class="search-form" role="search" onsubmit="return false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 4.2 4.2"></path></svg>
+          <input class="search-input" type="search" placeholder="Search dates, saints, or text…" autocomplete="off" aria-label="Search dates, saints, or text" />
+          <button class="search-close" type="button" aria-label="Close search">Esc</button>
+        </form>
+        <div class="search-results" aria-live="polite"><p class="search-hint">Search the calendar in Latin, English, or Chinese.</p></div>
+      </section>
+    </div>
+    <script type="application/json" id="search-data" set:html={searchData} />
     <main>
       <slot />
     </main>
@@ -196,5 +250,71 @@ const { title = "The Roman Martyrology" } = Astro.props;
         <span>Latin · English · 中文</span>
       </div>
     </footer>
+    <script>
+      const trigger = document.querySelector<HTMLButtonElement>(".search-trigger");
+      const overlay = document.querySelector<HTMLDivElement>("#site-search");
+      const input = document.querySelector<HTMLInputElement>(".search-input");
+      const closeButton = document.querySelector<HTMLButtonElement>(".search-close");
+      const results = document.querySelector<HTMLDivElement>(".search-results");
+      const dataElement = document.querySelector<HTMLScriptElement>("#search-data");
+      const searchEntries = dataElement ? JSON.parse(dataElement.textContent || "[]") : [];
+      const openSearch = () => {
+        if (!overlay || !trigger || !input) return;
+        overlay.hidden = false;
+        trigger.setAttribute("aria-expanded", "true");
+        input.focus();
+      };
+      const closeSearch = () => {
+        if (!overlay || !trigger) return;
+        overlay.hidden = true;
+        trigger.setAttribute("aria-expanded", "false");
+        trigger.focus();
+      };
+      trigger?.addEventListener("click", openSearch);
+      closeButton?.addEventListener("click", closeSearch);
+      overlay?.addEventListener("click", (event) => {
+        if (event.target === overlay) closeSearch();
+      });
+      document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape" && overlay && !overlay.hidden) closeSearch();
+        if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+          event.preventDefault();
+          overlay?.hidden ? openSearch() : closeSearch();
+        }
+      });
+      input?.addEventListener("input", () => {
+        if (!results || !input) return;
+        const query = input.value.trim().toLocaleLowerCase();
+        results.replaceChildren();
+        if (!query) {
+          const hint = document.createElement("p");
+          hint.className = "search-hint";
+          hint.textContent = "Search the calendar in Latin, English, or Chinese.";
+          results.append(hint);
+          return;
+        }
+        const matches = searchEntries.filter((entry: { title: string; latin: string; english: string; chinese: string }) =>
+          `${entry.title} ${entry.latin} ${entry.english} ${entry.chinese}`.toLocaleLowerCase().includes(query),
+        ).slice(0, 12);
+        if (!matches.length) {
+          const empty = document.createElement("p");
+          empty.className = "search-empty";
+          empty.textContent = "No matching dates found.";
+          results.append(empty);
+          return;
+        }
+        for (const entry of matches) {
+          const link = document.createElement("a");
+          link.className = "search-result";
+          link.href = `${import.meta.env.BASE_URL}${entry.monthSlug}/${entry.day}/`;
+          const heading = document.createElement("strong");
+          heading.textContent = entry.title;
+          const summary = document.createElement("span");
+          summary.textContent = entry.available ? entry.english : "Entry not yet transcribed";
+          link.append(heading, summary);
+          results.append(link);
+        }
+      });
+    </script>
   </body>
 </html>

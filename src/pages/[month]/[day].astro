@@ -25,12 +25,13 @@ const current = entries.findIndex(({ id }) => id === entry.id);
 const previous = entries[(current - 1 + entries.length) % entries.length];
 const next = entries[(current + 1) % entries.length];
 const { month, day, title, latin, english, chinese, available, monthSlug } = entry.data;
-const dayPath = (item: typeof entry) => `/${item.data.monthSlug}/${item.data.day}/`;
+const basePath = import.meta.env.BASE_URL;
+const dayPath = (item: typeof entry) => `${basePath}${item.data.monthSlug}/${item.data.day}/`;
 ---
 
 <SiteLayout title={title}>
   <div class="shell month-page">
-    <a class="back-link" href="/#calendar">← &nbsp;All months</a>
+    <a class="back-link" href={`${basePath}#calendar`}>← &nbsp;All months</a>
     <div class="day-heading">
       <div>
         <p class="eyebrow">{month} · {Number(day).toString().padStart(2, "0")}</p>
