@@ -11,7 +11,10 @@ Latin, English, and Chinese.
 ## Development
 
 ```sh
+# Install dependencies
 npm install
+
+# Start the local site
 npm run dev
 ```
 

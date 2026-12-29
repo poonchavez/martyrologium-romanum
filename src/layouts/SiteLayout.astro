@@ -123,6 +123,11 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
       .content-page p { max-width: 700px; margin: 18px 0 0; color: var(--muted); font-size: 16px; line-height: 1.75; }
       .content-page > p:last-child a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 17px; border-radius: 7px; background: var(--green); color: white; font-size: 13px; font-weight: 600; text-decoration: none; }
       .content-page > p:last-child a:hover { background: #254831; }
+      .content-page pre { position: relative; max-width: 700px; margin: 22px 0; padding: 48px 20px 20px; overflow: auto; border: 1px solid #3d4e40; border-radius: 10px; background: #26352a; color: #f7f4ec; }
+      .content-page pre::before { position: absolute; top: 0; right: 0; left: 0; padding: 9px 16px; border-bottom: 1px solid #46574a; color: #c5d0c3; content: "TERMINAL"; font-family: "EB Garamond", Garamond, serif; font-size: 11px; font-weight: 600; letter-spacing: .12em; }
+      .content-page pre code { display: block; color: inherit; font-family: "EB Garamond", Garamond, serif; font-size: 16px; line-height: 1.8; white-space: pre; }
+      .copy-code { position: absolute; top: 6px; right: 8px; z-index: 1; min-width: 62px; padding: 4px 9px; border: 1px solid #5b6e5e; border-radius: 5px; background: #344638; color: #fffefa; font: inherit; font-size: 12px; cursor: pointer; }
+      .copy-code:hover { background: #415746; }
       .today-card {
         display: flex;
         align-items: center;
@@ -287,7 +292,7 @@ const searchData = JSON.stringify(searchEntries).replace(/</g, "\\u003c");
     <footer>
       <div class="shell footer-inner">
         <span>Martyrologium Romanum</span>
-        <span>Latin · English · 中文</span>
+        <span>© Martyrologium Romanum MMXXVI. All rights reserved.</span>
       </div>
     </footer>
     <script>
