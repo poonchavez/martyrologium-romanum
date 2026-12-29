@@ -5,39 +5,51 @@ title: Documentation
 
 # Martyrologium Romanum
 
-A multilingual Astro calendar for the Roman Martyrology, with daily entries in Latin, English, and Chinese.
+A multilingual, day-by-day calendar of the Roman Martyrology. The site presents entries in Latin, English, and Chinese and provides a browsable calendar for every date of the year.
 
-## Quick start
+## Project overview
 
-Use Node.js 22.23.4 or later.
+The site is built with Astro and published as a static website on Cloudflare Pages. Daily entries are stored as Markdown content in the repository; Astro uses that content to create the date pages and calendar. The date browser and the home page's **Open Today** link use the visitor's local timezone detected by the browser.
 
-### 1. Install dependencies
+The calendar text is based on the 2004 *Editio typica altera*. The Latin text is sourced from the [2004 Latin edition on Internet Archive](https://archive.org/details/MartRom2004), and the English translation is sourced from [GCatholic's 2004 martyrology](https://gcatholic.org/saints/data/martyrology2004-1a). The Chinese text was translated into Classical Chinese by ChatGPT.
+
+## Local development
+
+### Requirements
+
+- Node.js 22.23.4 or later
+- npm
+
+### Install dependencies
 
 ```sh
 npm install
 ```
 
-### 2. Start the development server
+### Start the development server
 
 ```sh
 npm run dev
 ```
 
-Astro prints the local address in the terminal. Open it in a browser to preview changes.
+Astro prints the local development address in the terminal. Open that address in a browser to preview the site. Changes to source files are reflected during development.
 
-### 3. Build the site
+### Build and preview the site
 
 ```sh
 npm run build
+npm run preview
 ```
 
-The build creates the static site in `dist/`. The build command also refreshes the Documentation page from this README.
+The build writes the static site to `dist/`. The `build` command also refreshes `src/pages/documentation.md` from this README. After building, `npm run preview` serves the generated site locally.
 
 ## Calendar content
 
-Each date has a Markdown file at `src/content/martyrologium/<month>/<day>/index.md`. Month folders use lowercase names, and the day folder uses two digits, such as `december/09`.
+### File organization
 
-The YAML frontmatter stores calendar metadata:
+Each date has a Markdown file at `src/content/martyrologium/<month>/<day>/index.md`. Month folder names are lowercase English month names, and day folders use two digits. For example, December 9 is stored in `src/content/martyrologium/december/09/index.md`.
+
+Each file starts with YAML frontmatter containing the date metadata:
 
 ```yaml
 month: "December"
@@ -47,7 +59,11 @@ title: "December 29"
 available: true
 ```
 
-Keep the three language sections in the Markdown body. Paste the day's full text under its matching heading; do not add a saint-name heading or manually build a table.
+`month` is the display name, `monthSlug` is the lowercase URL segment, `day` is the two-digit day number, and `title` is the page heading. Set `available` to `true` when the entry has been transcribed and reviewed; leave it `false` while the language sections are empty.
+
+### Entry format
+
+Keep the body in three sections, in this order:
 
 ```md
 ### Latin
@@ -63,18 +79,29 @@ English text for the date.
 Chinese text for the date.
 ```
 
-Blank lines separate paragraphs. The date page automatically places the three sections in Latin, English, and Chinese columns and adds the V./R. conclusion at the bottom. Do not type the conclusion into the daily entry.
+Use blank lines to separate paragraphs. Enter each day's text under its corresponding language heading. Do not add saint-name headings or create a table in the Markdown file: the date page formats the language sections into columns automatically. It also appends the standard V./R. conclusion, so do not repeat that conclusion in an entry.
 
-Set `available: true` once a date has transcribed content. Keep it `false` while the sections are empty. The calendar has an entry for every Gregorian date, including February 29; missing commemorations are left blank rather than guessed. When expanding an entry, use a named edition as the source and review each translation.
+The calendar includes every Gregorian date, including February 29. Leave entries blank when content is not available; do not infer or invent commemorations. When adding or revising text, keep the source edition identifiable and review the transcription and translation against that source.
 
-The `scripts/generate-calendar.mjs` script creates missing date files with the standard metadata and language headings. It skips files that already exist, so it will not replace edited content.
+### Generate missing date files
 
-## Site pages and deployment
+Run `scripts/generate-calendar.mjs` to create any missing date files with the expected frontmatter and language headings. The script skips files that already exist, preserving their content.
 
-Page components live in `src/pages/`, and shared layout and styling live in `src/layouts/`. The GitHub repository stores the site's source code, Markdown content, and assets; it is not a second published website.
+## Site structure
 
-The only live website is [Martyrologium Romanum on Cloudflare Pages](https://martyrologium-romanum.pages.dev/). The Astro configuration uses the domain root, so routes and assets are served from `/`.
+- `src/pages/` contains the home page, date routes, and supporting pages.
+- `src/content/martyrologium/` contains the daily entries.
+- `src/layouts/` contains the shared site and content page layouts, including shared styling and navigation.
+- `scripts/` contains scripts for generating calendar files and syncing the documentation page.
 
-In Cloudflare Pages, connect this repository and the `main` branch, use `npm run build:cloudflare` as the build command, and set `dist` as the output directory. You can run that same command locally to verify the production build.
+The GitHub repository contains the site's source, content, and assets. It is not a separately published website. The live site is [Martyrologium Romanum on Cloudflare Pages](https://martyrologium-romanum.pages.dev/).
 
-The GitHub Actions workflow in `.github/workflows/site-check.yml` syncs `src/pages/documentation.md` from this README as `github-actions[bot]` and checks the Cloudflare build. Edit this README to update the Documentation page; do not edit the generated Markdown file directly.
+## Deployment
+
+The Astro configuration targets the domain root, so site routes and assets are served from `/`. To configure Cloudflare Pages, connect this repository and the `main` branch, set the build command to `npm run build:cloudflare`, and set the output directory to `dist`.
+
+The `build:cloudflare` command syncs the documentation and builds the site with the Cloudflare Pages production URL. The same command can be run locally to create a production build.
+
+## Updating the documentation page
+
+This README is the source for the site's Documentation page. The GitHub Actions workflow in `.github/workflows/site-check.yml` syncs this file to `src/pages/documentation.md` and checks the Cloudflare build. Edit the README when changing documentation; the generated Markdown file is refreshed by the build and should not be edited directly.
